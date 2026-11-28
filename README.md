@@ -238,11 +238,12 @@ To add or change a skill or agent, see
 
 ## Credits
 
-[dreck](https://github.com/felipearpa/dreck) is cut from
-[crapper](https://github.com/felipearpa/crapper), a fork of
-[unclebob/crapper](https://github.com/unclebob/crapper) by Robert C. Martin.
-[doppel](https://github.com/felipearpa/doppel) starts from
-[dryer](https://github.com/unclebob/dryer) by Robert C. Martin.
+The two tools Belay names for its optional checks build on Robert C. Martin's work:
+
+- [dreck](https://github.com/felipearpa/dreck), for code metrics, starts from his
+  [crapper](https://github.com/unclebob/crapper).
+- [doppel](https://github.com/felipearpa/doppel), for duplication, starts from his
+  [dryer](https://github.com/unclebob/dryer).
 
 ## License
 
