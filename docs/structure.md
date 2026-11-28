@@ -5,7 +5,7 @@ A development system built on agents, shared by Claude Code and Codex. This repo
 ```mermaid
 flowchart LR
   subgraph SRC["belay clone (source)"]
-    README["README.md<br/>what it is, how to install, how to extend"]
+    README["README.md<br/>what it is, how to install, how it works, how a project sets it up"]
     DOCI["docs/install.md<br/>the install in full"]
     ASSETS["assets/<br/>the felipearpa mark, copied from the logo kit"]
     GET["get.sh<br/>piped from curl: clones or updates, then hands off"]
