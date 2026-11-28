@@ -7,10 +7,24 @@ you decide whether to commit.
 
 ```mermaid
 flowchart LR
-  E["fap-explore<br/>think the idea through,<br/>write proposal.md"] -- "3 fresh agents challenge it,<br/>you approve it" --> S["fap-slice<br/>write plan.md, cut into slices"]
-  S -- "plan.md" --> B["fap-build<br/>implement, verify, review one slice"]
-  B -- "your yes" --> C["slice commit<br/>made by fap-build"]
-  C -- "next slice" --> B
+  subgraph T["1 · Think"]
+    direction TB
+    I(["You bring an idea"]) --> E["fap-explore thinks it<br/>through with you and<br/>writes proposal.md"]
+    E --> CH["3 fresh agents challenge<br/>the proposal, when you ask"]
+    CH --> A(["You approve it"])
+  end
+  subgraph P["2 · Plan"]
+    direction TB
+    S["fap-slice writes plan.md<br/>and cuts it into slices"] --> O(["You give the OK"])
+  end
+  subgraph B["3 · Build, once per slice"]
+    direction TB
+    FB["fap-build implements,<br/>verifies, and reviews<br/>one slice"] --> Y(["You review the slice<br/>and approve it"])
+    Y --> C["fap-build commits<br/>the slice"]
+    C -- "next slice" --> FB
+  end
+  T -- "proposal.md" --> P
+  P -- "plan.md" --> B
 ```
 
 Three things are different from letting an assistant run until it says it's done:
@@ -55,25 +69,29 @@ Each `fap-build` run builds the next pending slice and stops at your review.
 
 ```mermaid
 flowchart TD
-  P["plan.md<br/>next pending slice"] --> I["implementer<br/>builds the slice in pieces"]
+  P["fap-build takes the next<br/>pending slice from plan.md"] --> I["The implementer builds<br/>the slice in pieces"]
   I --> L["fap-build lists<br/>the files that changed"]
-  L --> VR["verifier and reviewer<br/>in parallel, each with a fresh context"]
-  VR -- "defects or blocking findings:<br/>fix round, at most 2" --> I
-  VR -- "still failing after round 2" --> U
-  VR -- "every check passes,<br/>no blocking finding" --> U["your review"]
-  U -- "adjustments, no limit" --> I
-  U -- "approved" --> C["fap-build commits the slice"]
-  C --> T["tick the tasks, close the log"]
-  T -- "last slice" --> PR["plan review of the whole diff;<br/>every Done when item checked"]
+  L --> V["The verifier, with a fresh context,<br/>reruns every check"]
+  L --> R["The reviewer, with a fresh context,<br/>reads the diff against the plan"]
+  V --> OK{"Does every check pass,<br/>with no blocking finding?"}
+  R --> OK
+  OK -- "No: fix round,<br/>at most 2" --> I
+  OK -- "Still no<br/>after round 2" --> U
+  OK -- "Yes" --> U(["You review the slice"])
+  U --> AP{"Do you approve it?"}
+  AP -- "Not yet: you ask for<br/>adjustments, no limit" --> ADJ["The implementer adjusts it and<br/>the verifier reruns what it affects"]
+  ADJ --> U
+  AP -- "Yes" --> C["fap-build commits the slice,<br/>ticks its tasks, closes the log"]
+  C -- "Last slice" --> PR["A reviewer reads the whole diff and<br/>a verifier checks every Done when item"]
 ```
 
 - The implementer reports what it changed, but `fap-build` takes the file list from
   snapshots of the working tree, so every brief and the commit read the same list.
 - Your review opens with the result, then shows what changed, how to see it yourself,
   the reviewer's advisory findings, the duplicate pairs the slice left, and the
-  implementer's assumptions, and asks you to approve or say what to adjust. An
-  adjustment reruns the verifier on what it affects, and the reviewer too when you ask
-  for it.
+  implementer's assumptions, and asks you to approve or say what to adjust. The
+  implementer makes each adjustment and the verifier reruns what it affects, with the
+  reviewer too when you ask for it.
 - As a slice closes, `fap-build` suggests adding to your instruction file any rule you
   stated that would hold outside the plan.
 - After the last slice, a reviewer reads the whole plan's diff for simplification and
@@ -205,13 +223,13 @@ and the reviewer sorts each flagged function:
 
 ```mermaid
 flowchart TD
-  F["function flagged<br/>by the code metrics"] --> T{"did the change<br/>touch it?"}
-  T -- "no" --> FU["a follow-up, not work"]
-  T -- "yes" --> CAP{"complexity over<br/>the project's cap?"}
-  CAP -- "yes" --> SP["split it"]
-  CAP -- "no" --> R{"does it hold a rule, contract,<br/>bug, or visible state transition?"}
-  R -- "yes" --> TF["test first:<br/>write that test, named for the rule"]
-  R -- "no" --> LV["leave it,<br/>with a one-line reason"]
+  F["The code metrics<br/>flag a function"] --> T{"Did the change<br/>touch the function?"}
+  T -- "No" --> FU["It becomes a follow-up;<br/>nobody works on it now"]
+  T -- "Yes" --> CAP{"Is it more complex than<br/>the project allows?"}
+  CAP -- "Yes" --> SP["It gets split into<br/>smaller functions"]
+  CAP -- "No" --> R{"Does it hold a domain rule,<br/>a contract another component depends on,<br/>a bug that reached a user, or<br/>a state transition the user can see?"}
+  R -- "Yes" --> TF["It gets that test first,<br/>named for the rule"]
+  R -- "No" --> LV["It is left as it is,<br/>with a one-line reason"]
 ```
 
 No test is ever added to lower a score.
