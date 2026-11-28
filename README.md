@@ -1,9 +1,12 @@
 # Belay
 
-Belay makes Claude Code or Codex build an idea as a series of small commits you have
-actually read. A belayer holds the rope for a climber and never leaves the ground; here
-every slice of code gets one, an agent that didn't write it and reruns every check before
-you decide whether to commit.
+An assistant that runs until it says "done" leaves you a diff too big to read. Belay
+makes Claude Code or Codex build the idea as small slices instead, one commit at a
+time.
+
+**Why "Belay"?** In climbing, the belayer holds the rope from the ground: they don't
+climb, they watch each move and catch a fall. Every slice here gets one, an agent
+that didn't write the code and reruns every check before you decide.
 
 ```mermaid
 flowchart LR
@@ -27,7 +30,7 @@ flowchart LR
   P -- "plan.md" --> B
 ```
 
-Three things are different from letting an assistant run until it says it's done:
+What Belay does differently comes down to three things:
 
 - **Nothing is built before the plan is challenged.** Three agents that weren't in the
   conversation read the proposal: one for what the project already has, one for what a
@@ -37,66 +40,6 @@ Three things are different from letting an assistant run until it says it's done
   the plan.
 - **You approve one slice at a time.** Each slice ends in something you can see, and
   Belay commits it only after you've looked.
-
-## A slice
-
-A plan is a list of slices. Each one is small enough to read in one sitting and ends in
-something you can see in the product, and every task carries the check that proves it.
-This is what one looks like in `plan.md` (an illustration, not a real plan):
-
-```markdown
-### 1. Dark mode on the settings screen
-- Tracer: the theme choice reaches every screen from one stored setting
-- You will see: a Dark mode switch in Settings that recolors the app at once
-
-- [x] 1.1 Store the theme choice with a light default.
-  - Check: on the emulator, the choice survives an app restart.
-- [ ] 1.2 Add the Dark mode switch to the settings screen.
-  - Check: on the emulator, the switch recolors Settings in both themes.
-```
-
-The `Tracer:` line marks a slice that runs an assumption nobody has seen run yet: a new
-integration, a library used for the first time, a path through every layer the change
-touches. A tracer is the thinnest kept version of that path, built to the project's
-quality bar, and it goes as early as its dependencies allow so the assumption is tested
-before other slices build on it. It is also where to look hardest when you review. How
-slices are cut, and when a plan has no tracer, is in
-[slicing.md](skills/fap-slice/references/slicing.md).
-
-## What happens to a slice
-
-Each `fap-build` run builds the next pending slice and stops at your review.
-
-```mermaid
-flowchart TD
-  P["fap-build takes the next<br/>pending slice from plan.md"] --> I["The implementer builds<br/>the slice in pieces"]
-  I --> L["fap-build lists<br/>the files that changed"]
-  L --> V["The verifier, with a fresh context,<br/>reruns every check"]
-  L --> R["The reviewer, with a fresh context,<br/>reads the diff against the plan"]
-  V --> OK{"Does every check pass,<br/>with no blocking finding?"}
-  R --> OK
-  OK -- "No: fix round,<br/>at most 2" --> I
-  OK -- "Still no<br/>after round 2" --> U
-  OK -- "Yes" --> U(["You review the slice"])
-  U --> AP{"Do you approve it?"}
-  AP -- "Not yet: you ask for<br/>adjustments, no limit" --> ADJ["The implementer adjusts it and<br/>the verifier reruns what it affects"]
-  ADJ --> U
-  AP -- "Yes" --> C["fap-build commits the slice,<br/>ticks its tasks, closes the log"]
-  C -- "Last slice" --> PR["A reviewer reads the whole diff and<br/>a verifier checks every Done when item"]
-```
-
-- The implementer reports what it changed, but `fap-build` takes the file list from
-  snapshots of the working tree, so every brief and the commit read the same list.
-- Your review opens with the result, then shows what changed, how to see it yourself,
-  the reviewer's advisory findings, the duplicate pairs the slice left, and the
-  implementer's assumptions, and asks you to approve or say what to adjust. The
-  implementer makes each adjustment and the verifier reruns what it affects, with the
-  reviewer too when you ask for it.
-- As a slice closes, `fap-build` suggests adding to your instruction file any rule you
-  stated that would hold outside the plan.
-- After the last slice, a reviewer reads the whole plan's diff for simplification and
-  reuse, and for where it departs from the proposal, and a verifier checks each Done
-  when item against the product.
 
 ## Install
 
@@ -178,6 +121,68 @@ fap-build commits only the slice's files, so whether `.fap/` is committed is up 
 The agents know nothing about your project until you tell them; see
 [Make it yours](#make-it-yours).
 
+## How it works
+
+### A slice
+
+A plan is a list of slices. Each one is small enough to read in one sitting and ends in
+something you can see in the product, and every task carries the check that proves it.
+This is what one looks like in `plan.md` (an illustration, not a real plan):
+
+```markdown
+### 1. Dark mode on the settings screen
+- Tracer: the theme choice reaches every screen from one stored setting
+- You will see: a Dark mode switch in Settings that recolors the app at once
+
+- [x] 1.1 Store the theme choice with a light default.
+  - Check: on the emulator, the choice survives an app restart.
+- [ ] 1.2 Add the Dark mode switch to the settings screen.
+  - Check: on the emulator, the switch recolors Settings in both themes.
+```
+
+The `Tracer:` line marks a slice that runs an assumption nobody has seen run yet: a new
+integration, a library used for the first time, a path through every layer the change
+touches. A tracer is the thinnest kept version of that path, built to the project's
+quality bar, and it goes as early as its dependencies allow so the assumption is tested
+before other slices build on it. It is also where to look hardest when you review. How
+slices are cut, and when a plan has no tracer, is in
+[slicing.md](skills/fap-slice/references/slicing.md).
+
+### What happens to a slice
+
+Each `fap-build` run builds the next pending slice and stops at your review.
+
+```mermaid
+flowchart TD
+  P["fap-build takes the next<br/>pending slice from plan.md"] --> I["The implementer builds<br/>the slice in pieces"]
+  I --> L["fap-build lists<br/>the files that changed"]
+  L --> V["The verifier, with a fresh context,<br/>reruns every check"]
+  L --> R["The reviewer, with a fresh context,<br/>reads the diff against the plan"]
+  V --> OK{"Does every check pass,<br/>with no blocking finding?"}
+  R --> OK
+  OK -- "No: fix round,<br/>at most 2" --> I
+  OK -- "Still no<br/>after round 2" --> U
+  OK -- "Yes" --> U(["You review the slice"])
+  U --> AP{"Do you approve it?"}
+  AP -- "Not yet: you ask for<br/>adjustments, no limit" --> ADJ["The implementer adjusts it and<br/>the verifier reruns what it affects"]
+  ADJ --> U
+  AP -- "Yes" --> C["fap-build commits the slice,<br/>ticks its tasks, closes the log"]
+  C -- "Last slice" --> PR["A reviewer reads the whole diff and<br/>a verifier checks every Done when item"]
+```
+
+- The implementer reports what it changed, but `fap-build` takes the file list from
+  snapshots of the working tree, so every brief and the commit read the same list.
+- Your review opens with the result, then shows what changed, how to see it yourself,
+  the reviewer's advisory findings, the duplicate pairs the slice left, and the
+  implementer's assumptions, and asks you to approve or say what to adjust. The
+  implementer makes each adjustment and the verifier reruns what it affects, with the
+  reviewer too when you ask for it.
+- As a slice closes, `fap-build` suggests adding to your instruction file any rule you
+  stated that would hold outside the plan.
+- After the last slice, a reviewer reads the whole plan's diff for simplification and
+  reuse, and for where it departs from the proposal, and a verifier checks each Done
+  when item against the product.
+
 ## The pieces
 
 Everything Belay installs is a skill or an agent.
@@ -202,11 +207,7 @@ the commit itself.
 | `fap-verifier` | With a fresh context, reruns every check of a slice and returns pass or fail with evidence, and defects with a reproduction. Writes only the plan's `verification.md`. |
 | `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the proposal, and groups what the code metrics flag as split, test first, or leave. Read-only. |
 
-Each agent is an `agent-sources/<name>/AGENT.md`; `agent-sources/common.md` holds the
-contract they all share, which `build.sh` inserts into each. The plugin, described by
-the two manifests in `.claude-plugin/`, loads the skills from `skills/` and the finished
-agents from `agents/`, which `./build.sh --render-agents` writes and which are
-committed, never edited. Every agent runs on the session's model.
+Every agent runs on the session's model.
 
 ## Tests and metrics
 
