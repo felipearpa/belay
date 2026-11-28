@@ -56,20 +56,18 @@ the skills are `/belay:fap-explore`, `/belay:fap-slice`, and `/belay:fap-build`,
 agents are `belay:fap-implementer` and so on. A bare `/fap-explore` also runs the
 plugin's skill when no other command has that name.
 
-Or install through the script, into Claude Code, Codex, or both. It needs bash, git,
-and curl:
+Or use the one-line install, into Claude Code, Codex, or both. It needs bash, git, and
+curl:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/felipearpa/belay/main/get.sh | bash
 ```
 
-Pick one install for Claude Code, the plugin or the script, not both;
-[the install guide](docs/install.md#the-plugin) says why. With the plugin, add Codex
+Pick one install for Claude Code, the plugin or the one-line install, not both;
+[the install guide](docs/install.md#the-plugin) says why, and covers updating,
+installing part of it, and everything else about the install. With the plugin, add Codex
 with the command in [Codex next to the plugin](docs/install.md#codex-next-to-the-plugin)
-instead of the script.
-
-Updating, installing part of it, and everything else about the install are in
-[docs/install.md](docs/install.md). Read
+instead of the one-line install. Read
 [what build.sh touches](docs/install.md#what-buildsh-touches) before you install.
 
 ## Your first idea

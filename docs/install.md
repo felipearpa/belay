@@ -11,9 +11,10 @@ writes into your home folders, uninstalling, and Codex.
 The [README](../README.md#install) gives the two commands that install the plugin and
 the names its commands carry.
 
-Pick one install for Claude Code, the plugin or the scripts, not both. With both, every
-skill and agent is listed twice, bare and with `belay:`, and a skill may start either
-copy of an agent, so updating one install can leave the other's copy in use.
+Pick one install for Claude Code, the plugin or the script install (the one-line install
+or a clone you manage yourself), not both. With both, every skill and agent is listed
+twice, bare and with `belay:`, and a skill may start either copy of an agent, so
+updating one install can leave the other's copy in use.
 [Switching to the plugin](#switching-to-the-plugin) removes the script install from
 Claude Code in one step.
 
