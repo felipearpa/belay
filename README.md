@@ -56,33 +56,19 @@ the skills are `/belay:fap-explore`, `/belay:fap-slice`, and `/belay:fap-build`,
 agents are `belay:fap-implementer` and so on. A bare `/fap-explore` also runs the
 plugin's skill when no other command has that name.
 
-Pick one install for Claude Code, the plugin or the scripts below, not both. With both,
-every skill and agent is listed twice, bare and with `belay:`, and a skill may start
-either copy of an agent, so updating one install can leave the other's copy in use.
-[Switching to the plugin](docs/install.md#switching-to-the-plugin) removes the script
-install from Claude Code in one step.
-
-For Codex, or to install into Claude Code through the scripts, you need bash, git, and
-curl:
+Or install through the script, into Claude Code, Codex, or both. It needs bash, git,
+and curl:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/felipearpa/belay/main/get.sh | bash
 ```
 
-This clones the repository into `~/.belay` and opens a one-screen picker where you
-tick the CLIs and the skills you want. Before it writes anything it lists
-every file it would add, overwrite, or remove. Run the same command again to update.
-With the plugin in Claude Code, install Codex alone with the command in
-[Codex next to the plugin](docs/install.md#codex-next-to-the-plugin) instead, since the
-picker opens with Claude Code ticked.
+Pick one install for Claude Code, the plugin or the script, not both;
+[the install guide](docs/install.md#the-plugin) says why. With the plugin, add Codex
+with the command in [Codex next to the plugin](docs/install.md#codex-next-to-the-plugin)
+instead of the script.
 
-The skills are linked, not copied, so keep the clone where it is. To manage
-the clone yourself, clone it anywhere and run `./install.sh` from it; `./build.sh --check`
-then exits 0 and prints "up to date" while the install matches your choice.
-
-Updating the plugin, installing part of it, installing into Codex, what `build.sh`
-writes into your home folder, how an update finds the clone and when it stops, and the
-`CLAUDE_HOME`, `CODEX_HOME`, and `BELAY_HOME` variables are in
+Updating, installing part of it, and everything else about the install are in
 [docs/install.md](docs/install.md). Read
 [what build.sh touches](docs/install.md#what-buildsh-touches) before you install.
 

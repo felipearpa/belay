@@ -1,19 +1,25 @@
 # Installing Belay
 
 The [README](../README.md#install) has the plugin and the one-line install. This page
-has the rest: updating the plugin, switching to it from the scripts, and adding Codex
-next to it; then, for the scripts, where the clone goes, how an update finds it and when
-it stops, installing part of it, what `build.sh` writes into your home folders,
-uninstalling, and Codex.
+has the rest: why to pick one of them for Claude Code, updating the plugin, switching to
+it from the scripts, and adding Codex next to it; then, for the scripts, where the clone
+goes, how an update finds it and when it stops, installing part of it, what `build.sh`
+writes into your home folders, uninstalling, and Codex.
 
 ## The plugin
 
-The [README](../README.md#install) gives the two commands that install the plugin, the
-names its commands carry, and why to pick it or the scripts for Claude Code, not both.
+The [README](../README.md#install) gives the two commands that install the plugin and
+the names its commands carry.
 
-To update it, run `/plugin` in a session and update Belay there, or, in a shell, refresh
-the marketplace, then the plugin; either way, restart running sessions afterwards.
-`/plugin` also removes it.
+Pick one install for Claude Code, the plugin or the scripts, not both. With both, every
+skill and agent is listed twice, bare and with `belay:`, and a skill may start either
+copy of an agent, so updating one install can leave the other's copy in use.
+[Switching to the plugin](#switching-to-the-plugin) removes the script install from
+Claude Code in one step.
+
+To update the plugin, run `/plugin` in a session and update Belay there, or, in a shell,
+refresh the marketplace, then the plugin; either way, restart running sessions
+afterwards. `/plugin` also removes it.
 
 ```bash
 claude plugin marketplace update belay
