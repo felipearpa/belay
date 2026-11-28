@@ -1,19 +1,26 @@
 # Installing Belay
 
 The [README](../README.md#install) has the plugin and the one-line install. This page
-has the rest: updating the plugin, switching to it from the scripts, and adding Codex
-next to it; then, for the scripts, where the clone goes, how an update finds it and when
-it stops, installing part of it, what `build.sh` writes into your home folders,
-uninstalling, and Codex.
+has the rest: why to pick one of them for Claude Code, updating the plugin, switching to
+it from the scripts, and adding Codex next to it; then, for the scripts, where the clone
+goes, how an update finds it and when it stops, installing part of it, what `build.sh`
+writes into your home folders, uninstalling, and Codex.
 
 ## The plugin
 
-The [README](../README.md#install) gives the two commands that install the plugin, the
-names its commands carry, and why to pick it or the scripts for Claude Code, not both.
+The [README](../README.md#install) gives the two commands that install the plugin and
+the names its commands carry.
 
-To update it, run `/plugin` in a session and update Belay there, or, in a shell, refresh
-the marketplace, then the plugin; either way, restart running sessions afterwards.
-`/plugin` also removes it.
+Pick one install for Claude Code, the plugin or the script install (the one-line install
+or a clone you manage yourself), not both. With both, every skill and agent is listed
+twice, bare and with `belay:`, and a skill may start either copy of an agent, so
+updating one install can leave the other's copy in use.
+[Switching to the plugin](#switching-to-the-plugin) removes the script install from
+Claude Code in one step.
+
+To update the plugin, run `/plugin` in a session and update Belay there, or, in a shell,
+refresh the marketplace, then the plugin; either way, restart running sessions
+afterwards. `/plugin` also removes it.
 
 ```bash
 claude plugin marketplace update belay
@@ -150,9 +157,30 @@ links and its agent files. `./build.sh --check` compares against the saved choic
 The tools a project's `AGENTS.md` names are installed apart from this repository, and
 `build.sh` installs none.
 
-- **Code metrics.** Today that is `crapper` (https://github.com/felipearpa/crapper):
-  clone it and put its launcher on the PATH through a short script that `exec`s it,
-  since a symlink breaks its venv lookup.
+- **Code metrics.** Today that is `dreck` (https://github.com/felipearpa/dreck), for
+  F#, Kotlin and Swift. Install it as a uv tool, which puts `dreck` in `~/.local/bin` and
+  fetches the Python it needs; `dreck --help` then lists the languages it reads.
+
+  ```bash
+  uv tool install git+https://github.com/felipearpa/dreck
+  ```
+
+  It starts no test run: it reads the coverage reports the project's own test command
+  left, passed with `--coverage-report`, and without one prints each function's
+  complexity alone. It lists every function worst first and flags none, so the
+  project's `AGENTS.md` says what counts as flagged. A project names its per-change
+  form:
+
+  ```bash
+  dreck --changed-functions --coverage-report <reports>   # functions the uncommitted change touched
+  ```
+
+  The project's `AGENTS.md` also names the folder dreck runs from: dreck prints file
+  paths relative to it, reads `--coverage-report` paths relative to it, and with
+  `--changed-functions` scores only the changes inside it. The first run in each
+  language downloads that language's parser, so it needs network; later runs use the
+  cached parser and work offline.
+
 - **Duplication.** Today that is `doppel` (https://github.com/felipearpa/doppel), for
   Kotlin and Swift. Install it as a uv tool, which puts `doppel` in `~/.local/bin` and
   fetches the Python it needs; `doppel --help` then lists the languages it reads.
@@ -175,9 +203,9 @@ The tools a project's `AGENTS.md` names are installed apart from this repository
   It scans the whole folder it runs from, folders git ignores included, so keep a
   second checkout out of that folder.
 
-Both tools write a folder where they run: doppel writes `.doppel/` at the root, and
-crapper `.metrics/` in each folder it runs from. Add those folders to the project's
-`.gitignore` before the first run, so they never show as changes.
+Both tools read and print, and neither writes a file, so they add nothing to the
+project's `.gitignore`. A `.metrics/` or `.doppel/` folder left by a tool used before
+them, and its `.gitignore` line, can be deleted.
 
 ## What build.sh touches
 
