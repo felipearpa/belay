@@ -149,7 +149,9 @@ your real `~/.claude` or `~/.codex`.
 - Agents and skills name no tool: they say "the code-metrics command" or "the duplication
   command", and a tool's name appears only in `README.md`, `docs/install.md`, and
   `docs/structure.md`.
-- Graphics are Mermaid blocks only, so GitHub renders them without assets.
+- Diagrams are Mermaid blocks only, so GitHub renders them without image files. The one
+  image is the author's felipearpa mark in `assets/`, and the one raw HTML block is the
+  README's signature that shows it.
 - In the scripts, a comment says only what the code can't: a reason, an outside
   constraint, a contract another script relies on. Name functions and variables so they
   read without one, and drop a comment that restates the code.

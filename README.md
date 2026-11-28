@@ -244,4 +244,14 @@ To add or change a skill or agent, see
 ## License
 
 [0BSD](LICENSE). Use, copy, modify, and distribute any of it, for any purpose, with or
-without credit.
+without credit, except the felipearpa mark in [`assets/`](assets/), which is not covered
+and stays the author's.
+
+<p align="center">
+  <a href="https://github.com/felipearpa">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/felipearpa-horizontal-white.svg">
+      <img src="assets/felipearpa-horizontal.svg" alt="felipearpa" width="160">
+    </picture>
+  </a>
+</p>

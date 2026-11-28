@@ -7,6 +7,7 @@ flowchart LR
   subgraph SRC["belay clone (source)"]
     README["README.md<br/>what it is, how to install, how to extend"]
     DOCI["docs/install.md<br/>the install in full"]
+    ASSETS["assets/<br/>the felipearpa mark, copied from the logo kit"]
     GET["get.sh<br/>piped from curl: clones or updates, then hands off"]
     INSTALL["install.sh<br/>one-screen picker"]
     BUILD["build.sh<br/>generates, links; --check, --dry-run, --uninstall, --render-agents"]
@@ -77,6 +78,7 @@ flowchart LR
 | --- | --- |
 | `README.md` | What the system is and why it works this way, what a slice and a tracer are, one slice end to end, the plugin and the one-line install and picking one for Claude Code, the pieces, tests and metrics, and how to make it yours. |
 | `docs/install.md` | The install in full: the plugin (its `belay:` prefix, updating it, switching to it from the scripts, Codex next to it), then for the scripts where the clone goes, how an update finds it and when it stops, installing part of it, what `build.sh` writes into your home folders, uninstalling, the optional code-metrics and duplication tools, and Codex. |
+| `assets/` | The felipearpa mark the README's signature shows, ink and white: `felipearpa-horizontal.svg` and `felipearpa-horizontal-white.svg`, unedited copies of the files in the author's logo kit, recopied by hand when the kit changes. Its `README.md` says the mark is not under the license and stays the author's. |
 | `.claude-plugin/marketplace.json` | Makes the repository a marketplace named `belay` that offers one plugin, `belay`, whose source is the repository root (`./`). Written by hand; lists no skills or agents. |
 | `.claude-plugin/plugin.json` | The plugin's name and description, with no `version`, so every commit is an update. Claude Code finds the skills and agents in the default `skills/` and `agents/` folders. |
 | `get.sh` | The one-line install and update, fetched with curl and piped to bash. It takes the clone from `BELAY_HOME`, else from the `fap-*` skill links in `~/.claude/skills` and `~/.codex/skills`, else `~/.belay`, and says which. When that folder doesn't exist, it clones the repository (`BELAY_REPO`, else the GitHub URL) there, then runs the clone's `install.sh` with keys read from `/dev/tty` when there is a terminal, and `build.sh --all` when there isn't. When it exists, it fetches, fast-forwards the current branch from its upstream, then shows `build.sh --dry-run` for the selection in `install.conf`, waits for enter, and runs `build.sh`; without a terminal it runs `build.sh` without waiting. With no `install.conf` it opens `install.sh` on a terminal, and without one runs `build.sh --all` only when skill links already point into the clone. It stops before installing anything, with the clone's files, its HEAD and the homes unchanged (a fetch may have moved its remote-tracking refs), on uncommitted changes to tracked files, commits the upstream lacks, a diverged branch, a detached HEAD or a branch with no upstream, skill links into more than one clone, a folder that isn't a git clone, or a broken link where the clone should be. Not installed. |
