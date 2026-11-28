@@ -198,9 +198,10 @@ pins a domain rule, reproduces a bug that reached a user, guards a contract anot
 component depends on, or covers a state transition the user can see. Code metrics still
 help: they point at functions that are complex and under-tested, and the policy decides
 what each one gets. The tool Belay is used with is
-[crapper](https://github.com/felipearpa/crapper), which scores every function by
-complexity and coverage; a project names its metrics command in its `AGENTS.md`, the
-implementer runs it after its checks, and the reviewer sorts each flagged function:
+[dreck](https://github.com/felipearpa/dreck), which scores every function by complexity
+and coverage, worst first, and flags none itself; a project names its metrics command in
+its `AGENTS.md` with what counts as flagged, the implementer runs it after its checks,
+and the reviewer sorts each flagged function:
 
 ```mermaid
 flowchart TD
@@ -234,7 +235,8 @@ To add or change a skill or agent, see
 
 ## Credits
 
-[crapper](https://github.com/felipearpa/crapper) is a fork of
+[dreck](https://github.com/felipearpa/dreck) is cut from
+[crapper](https://github.com/felipearpa/crapper), a fork of
 [unclebob/crapper](https://github.com/unclebob/crapper) by Robert C. Martin.
 [doppel](https://github.com/felipearpa/doppel) starts from
 [dryer](https://github.com/unclebob/dryer) by Robert C. Martin.
