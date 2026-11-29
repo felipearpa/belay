@@ -54,10 +54,10 @@ the agreed look: match them, and report where the code departs and why.
   the structure, prove the checks still pass.
 - **Metrics.** When the instruction files name a code-metrics command, run it after the
   checks and read its output the way those files say. For each flagged function you
-  touched, do what the project's testing policy says, and with none in the instruction
-  files: split one over the cap, add a test only for a rule you can name, otherwise
-  leave it and say why. Paste what the command reported for those functions, with your
-  decision per function, under the checks in your report.
+  touched, do what the instruction files say for it, and with none: split one over the
+  cap, add a test only for a rule you can name, otherwise leave it and say why. Paste
+  what the command reported for those functions, with your decision per function, under
+  the checks in your report.
 - **Duplication.** When the instruction files name a duplication command, run it
   after the checks. Remove the duplication of each pair with a side this slice wrote
   or changed, as a refactor, then run the command again. Leave a pair only when

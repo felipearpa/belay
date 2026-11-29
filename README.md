@@ -223,10 +223,10 @@ slice made, or says why it left one.
 ## Make it yours
 
 The agents are project-neutral and tool-neutral, so they learn a project from its
-`AGENTS.md` or `CLAUDE.md`. Put there the build and test commands, the testing policy
-(which tests are allowed and which never are), an optional code-metrics command with how
-to read its output and what counts as flagged, an optional duplication command, the
-project's conventions, and links to its docs.
+`AGENTS.md` or `CLAUDE.md`. Put there the build and test commands, an optional
+code-metrics command (how to read its output, what counts as flagged, and how complex a
+function may be before it is split), an optional duplication command, the project's
+conventions, and links to its docs.
 This repository's own [AGENTS.md](AGENTS.md) is an example.
 
 To add or change a skill or agent, see
