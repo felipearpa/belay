@@ -109,10 +109,12 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
 - **A test for a flagged function** that pins no rule and that the instruction files
   don't ask for is blocking with the fix "delete it".
 - **A broken written rule** is blocking in a slice review and in the re-review of its
-  fix, and no finding in a plan review: a line the change adds or changes that plainly
-  breaks a rule the instruction files or the plan's Decisions state, other than one
-  about which tests to write, with the rule quoted as why it matters. A rule that leaves
-  room is broken plainly only where the line leaves no doubt.
+  fix, and no finding in a plan review. The one exception is a rule about which tests
+  to write: breaking it is advisory.
+  - It is a line the change adds or changes that plainly breaks a rule the instruction
+    files or the plan's Decisions state. A rule that leaves room is broken plainly only
+    where the line leaves no doubt.
+  - Quote the rule as why it matters.
 - **Advisory** is everything else: naming, structure, duplication, documentation, a
   simplification, a convention no file states, a rule about which tests to write.
   Look in every slice for code that repeats the same shape in two or more places where
