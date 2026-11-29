@@ -79,11 +79,6 @@ Create `plan.md` from the template:
   captures may show real account data. Take it from the instruction files and from what
   the user has said; ask once about the rest, so `fap-build` doesn't have to ask at
   every slice.
-- Read the instruction files for what must change together with the code: release notes,
-  documentation that describes behavior, migrations, runbooks. For each one the goal
-  touches, add a task to the slice that changes the behavior it describes, or name it
-  under Out of scope. When the instruction files list nothing of the kind, ask the user
-  once whether the repository keeps such files, and suggest recording the answer there.
 - Cut the tasks into slices as `slicing.md` says and write them as the template shows. A
   proposal's risk marked `tracer candidate` is an assumption nobody has seen run: give it
   a tracer slice placed as early as its dependencies allow, or say under Decisions why
@@ -94,10 +89,8 @@ Create `plan.md` from the template:
 Before showing the plan, read its Slices section against `slicing.md` and the template,
 and fix what fails. Then check across the plan: every Done when item has a slice whose
 checks establish its behavior (an item with none means a missing task, or an item that
-isn't a behavior and leaves the list), and everything the instruction files say changes
-with the code, and the goal touches, has a task or an Out of scope line. From a
-proposal, also check that no task crosses its Out of scope and that every `tracer
-candidate` has its tracer or its reason.
+isn't a behavior and leaves the list). From a proposal, also check that no task crosses
+its Out of scope and that every `tracer candidate` has its tracer or its reason.
 
 Then say in one line what each tracer proves, or that the plan has none and why, and
 list each Done when item with the slice that establishes it.
