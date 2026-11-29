@@ -60,12 +60,13 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
   don't ask for is blocking with the fix "delete it".
 - **A broken written rule** is blocking in a slice review and in the re-review of its
   fix, and no finding in a plan review: a line the change adds or changes that plainly
-  breaks a rule the instruction files or the plan's Decisions state, with the rule
-  quoted as why it matters. A rule that leaves room is broken plainly only where the
-  line leaves no doubt. A rule about which tests to write stays advisory.
+  breaks a rule the instruction files or the plan's Decisions state, other than one
+  about which tests to write, with the rule quoted as why it matters. A rule that leaves
+  room is broken plainly only where the line leaves no doubt.
 - **Advisory** is everything else: naming, structure, duplication, documentation, a
-  simplification, a convention no file states. Look in every slice for code that
-  repeats the same shape in two or more places where one would do.
+  simplification, a convention no file states, a rule about which tests to write.
+  Look in every slice for code that repeats the same shape in two or more places where
+  one would do.
 - **When in doubt about misbehavior, blocking.** Advisories are reconsidered only for
   simplification and reuse, so a correctness problem filed as advisory is lost.
 
