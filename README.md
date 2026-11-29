@@ -195,12 +195,8 @@ Every agent runs on the session's model.
 
 ## Tests and metrics
 
-A coverage target rewards tests written for the number. The agents add a test only when
-the project's testing policy allows it, and when a project has none, only when the test
-pins a domain rule, reproduces a bug that reached a user, guards a contract another
-component depends on, or covers a state transition the user can see. Code metrics still
-help: they point at functions that are complex and under-tested, and the policy decides
-what each one gets. The tool Belay is used with is
+A coverage target rewards tests written for the number. Code metrics still help: they
+point at functions that are complex and under-tested. The tool Belay is used with is
 [dreck](https://github.com/felipearpa/dreck), which scores every function by complexity
 and coverage, worst first, and flags none itself; a project names its metrics command in
 its `AGENTS.md` with what counts as flagged, the implementer runs it after its checks,
@@ -227,10 +223,10 @@ slice made, or says why it left one.
 ## Make it yours
 
 The agents are project-neutral and tool-neutral, so they learn a project from its
-`AGENTS.md` or `CLAUDE.md`. Put there the build and test commands, the testing policy
-(which tests are allowed and which never are), an optional code-metrics command with how
-to read its output and what counts as flagged, an optional duplication command, the
-project's conventions, and links to its docs.
+`AGENTS.md` or `CLAUDE.md`. Put there the build and test commands, an optional
+code-metrics command (how to read its output, what counts as flagged, how complex a
+function may be before it is split, and, optionally, what a flagged function gets), an
+optional duplication command, the project's conventions, and links to its docs.
 This repository's own [AGENTS.md](AGENTS.md) is an example.
 
 To add or change a skill or agent, see

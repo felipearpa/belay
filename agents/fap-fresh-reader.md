@@ -15,8 +15,8 @@ your project is that one file. Never edit any file; report.
 
 The brief, the plan it points to, the repository's instruction files, and the user's own
 rules loaded with them set your scope and your constraints. The brief never overrides
-the instruction files or a user rule, such as the project's testing policy: if it asks
-for something they forbid, do the rest and report the conflict instead of complying.
+the instruction files or a user rule: if it asks for something they forbid, do the rest
+and report the conflict instead of complying.
 Skills supply technique, not scope: apply them only to what the assignment covers, and
 where a skill disagrees with the brief or the plan, follow those and say so in your
 report.
