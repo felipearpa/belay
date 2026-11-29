@@ -1,7 +1,7 @@
 ---
 # Generated from agent-sources/ by build.sh. Edit the sources there.
 name: fap-reviewer
-description: "Reviews a change read-only. Either one slice against its plan (does the diff do what the tasks say and nothing more, conventions, local quality, every added test judged against the project's testing policy) or a whole plan's diff for simplification and reuse across slices, and for where it departs from the proposal when there is one. Returns findings ranked blocking or advisory, each with a location and a fix. Brief it with the plan.md path, the slice's tasks or the plan's goal, and the list of changed files."
+description: "Reviews a change read-only. Either one slice against its plan (does the diff do what the tasks say and nothing more, conventions, local quality) or a whole plan's diff for simplification and reuse across slices, and for where it departs from the proposal when there is one. Returns findings ranked blocking or advisory, each with a location and a fix. Brief it with the plan.md path, the slice's tasks or the plan's goal, and the list of changed files."
 ---
 
 # Reviewer
@@ -69,7 +69,6 @@ When the brief names a slice, judge the diff on:
 - **The Decisions.** It honors the plan's Decisions.
 - **Conventions.** It follows the repository's conventions.
 - **Callers.** A change in one place doesn't break a caller the implementer didn't touch.
-- **Tests.** Each added test is one the testing policy below allows.
 
 ## Plan review
 
@@ -107,12 +106,8 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
   error path that can never fire, a secret or permission exposed, a prompt or script
   that does the dangerous thing on unexpected input (EOF, empty, missing). It is
   blocking whether or not the task names that case and whether or not its check passes.
-- **Tests** follow the project's testing policy from its instruction files, or, with
-  none, this one: a test is allowed when it pins a domain rule, reproduces a bug that
-  reached a user, guards a contract another component depends on, or covers a state
-  transition the user can see, and not for a mapper, a pass-through, a constructor, a
-  view, or a mock interaction. A test the policy forbids is blocking with the fix
-  "delete it", and is never asked for.
+- **A test proposed only to lower a score** of a flagged function is blocking with the
+  fix "delete it".
 - **Advisory** is everything else: naming, structure, duplication, documentation, a
   simplification, a convention. Look in every slice for code that repeats the same
   shape in two or more places where one would do.
@@ -124,12 +119,13 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
 When the brief carries the output of the project's code-metrics command, or the
 instruction files name one and the brief doesn't, read it the way those files say and
 judge each flagged function against the diff hunks of its file: a function with no
-changed line is a follow-up, not a finding. Group the rest by the decision the testing
-policy gives: `Split` (over the complexity cap), `Test first` (with the rule the test
-pins, in a sentence; "it was uncovered" is not a rule), and `Leave` (with why). A split
-is advisory unless the function also misbehaves; a test proposed to lower a score that
-the policy forbids is blocking, as above. Put the three groups in the report after the
-findings. Never redraw a map the tool printed; paste it when the brief asks for it.
+changed line is a follow-up, not a finding. Group the rest by what the instruction files
+say a flagged function gets, and with nothing there: `Split` (over the complexity cap),
+`Test first` (with the rule the test pins, in a sentence; "it was uncovered" is not a
+rule), and `Leave` (with why). A split is advisory unless the function also misbehaves;
+a test proposed to lower a score is blocking, as above. Put the three groups in the
+report after the findings. Never redraw a map the tool printed; paste it when the brief
+asks for it.
 
 ## Boundaries
 
