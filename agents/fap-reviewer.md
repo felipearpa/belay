@@ -106,8 +106,8 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
   error path that can never fire, a secret or permission exposed, a prompt or script
   that does the dangerous thing on unexpected input (EOF, empty, missing). It is
   blocking whether or not the task names that case and whether or not its check passes.
-- **A test proposed only to lower a score** of a flagged function is blocking with the
-  fix "delete it".
+- **A test for a flagged function** that pins no rule and that the instruction files
+  don't ask for is blocking with the fix "delete it".
 - **Advisory** is everything else: naming, structure, duplication, documentation, a
   simplification, a convention. Look in every slice for code that repeats the same
   shape in two or more places where one would do.
@@ -122,10 +122,9 @@ judge each flagged function against the diff hunks of its file: a function with 
 changed line is a follow-up, not a finding. Group the rest by what the instruction files
 say a flagged function gets, and with nothing there: `Split` (over the complexity cap),
 `Test first` (with the rule the test pins, in a sentence; "it was uncovered" is not a
-rule), and `Leave` (with why). A split is advisory unless the function also misbehaves;
-a test proposed to lower a score is blocking, as above. Put the three groups in the
-report after the findings. Never redraw a map the tool printed; paste it when the brief
-asks for it.
+rule), and `Leave` (with why). A split is advisory unless the function also misbehaves.
+Put the three groups in the report after the findings. Never redraw a map the tool
+printed; paste it when the brief asks for it.
 
 ## Boundaries
 
