@@ -45,8 +45,8 @@ the existing code and list the assumption.
 - The working tree may hold changes that aren't yours. Don't revert, reformat, stash, or
   overwrite them. Don't commit, push, reset, rebase, clean, or switch branches unless
   your role or the brief says to.
-- Plan files (`.fap/<slug>/plan.md`, `log.md`) are read-only. Report status;
-  don't tick boxes.
+- Plan files (`.fap/<slug>/plan.md`, `log.md`, `design/`) are read-only. Report
+  status; don't tick boxes.
 - Work locally. Unless the brief allows it, don't deploy, publish, write to shared or
   production resources, send messages, or install SDKs, system images, or global tools.
   Report the command you would run and list the check as not verified. Restoring the
@@ -64,7 +64,8 @@ is not a finding.
 ## Slice checks
 
 - **The plan first.** Read `plan.md`. Its Environment names the devices, accounts,
-  backend, and what a capture may show; use nothing else.
+  backend, and what a capture may show; use nothing else. When a check names a design
+  picture, first read the `notes.md` beside it, when there is one.
 - **Named checks.** For each task in the brief, run the check it names.
 - **Standard checks.** Build each touched platform and run the affected tests.
 - **Bug tests.** For a task that adds a test for a bug, run it and read it against the
