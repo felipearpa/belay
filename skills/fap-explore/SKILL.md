@@ -49,9 +49,9 @@ holds this same idea.
   Open questions, not under Decisions.
 
 When the conversation agrees on a look (a screen, a component, a state) and the user
-approves a render of it, save each screen or state as an image under
-`.fap/<slug>/design/` and name the paths under Approach, each with what it shows. A
-render that stays in the chat is lost when the session ends.
+approves it, save it under `.fap/<slug>/design/` as the `design/notes.md` section of
+`templates.md` says, and name each picture under Approach with what it shows. A design
+that stays in the chat is lost when the session ends.
 
 Then tell the user where the file is and the two or three points you are least sure of.
 Not every exploration ends in a proposal: when a spike or an answer has to settle
@@ -102,4 +102,5 @@ slug when they approve it.
 ## Guardrails
 
 - Don't write or change product code. The only files you write are
-  `.fap/<slug>/proposal.md` and approved design renders under `.fap/<slug>/design/`.
+  `.fap/<slug>/proposal.md` and the approved design's pictures, source files, and
+  `notes.md` under `.fap/<slug>/design/`.

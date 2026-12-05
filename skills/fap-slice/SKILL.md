@@ -46,16 +46,17 @@ that lost. Decide the data shape before the logic: a slice settles what is store
 is derived, and who owns it before the slices that compute on it.
 
 When the goal changes what the person sees (a screen, a component, a state), the plan
-carries the agreed look as images under `.fap/<slug>/design/`, as `templates.md`
-describes, before the slices are cut. Take them from what already exists, in this order:
-renders the proposal names (already under `design/`), a design approved in this
-conversation (export each screen or state as an image), or images the user supplies.
-When none exists, propose the look in the conversation: name the audience, the screen's
+carries the agreed look under `.fap/<slug>/design/`, saved as the `design/notes.md`
+section of `templates.md` says, before the slices are cut. Take it from what already
+exists, in this order: the design the proposal names (already under `design/`), a
+design approved in this conversation, or images the user supplies. When the proposal
+names pictures and `design/` has no `notes.md`, write it from what the proposal says,
+with the origin as not recorded unless the user gives it. When none exists, propose the look in the conversation: name the audience, the screen's
 job, a compact palette, type roles, and one distinctive feature tied to the subject;
 critique it against the brief and revise what reads generic; render it and get the
 user's yes before writing the plan. Don't plan a screen whose look nobody has seen.
-Then list the images under Read first, write the Decisions bullet, and make each screen
-task's check name its render.
+Then list `design/notes.md` and the pictures under Read first, write the Decisions
+bullet, and make each screen task's check name its picture.
 
 ## 3. Write plan.md
 
@@ -103,7 +104,8 @@ fap-build skill with the slug to build the first slice.
 ## Guardrails
 
 - Don't write or change product code. The only files you write are
-  `.fap/<slug>/plan.md`, the images under `.fap/<slug>/design/`, and the Status line of
+  `.fap/<slug>/plan.md`, the pictures, source files, and `notes.md` under
+  `.fap/<slug>/design/`, and the Status line of
   `.fap/<slug>/proposal.md`.
 - Decisions the user made, in the proposal, in the argument, or in this conversation,
   are settled; record them, don't reopen them.
