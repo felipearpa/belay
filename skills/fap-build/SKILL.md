@@ -210,6 +210,12 @@ Then wait for the user's answer.
     rule about tests, naming, or comments, a choice of account or variant), also append
     it to `plan.md` under Decisions before sending it on; a one-off edit to this slice's
     files stays in the log only.
+  - If the user changed the look in the tool it was made in, export it again into
+    `.fap/<slug>/snapshots/`, as the `design/notes.md` section of `templates.md` says,
+    and show the new pictures, one for each picture its source file serves. On the yes,
+    replace those pictures, the source file, and their entries in `design/notes.md` with
+    that export; then show the plan's decisions about those pictures and remove the ones
+    the user says the export includes.
   - Send the request to the slice's implementer, or to a new `fap-implementer` with the
     slice's log entry and the path of its `.files` list when the earlier one is gone.
   - Then repeat step 5 and run the verifier on the checks the change affects, and come
@@ -331,11 +337,13 @@ Show:
 - The commit in step 9 is the one git write this session makes.
 - Edit `plan.md` only
   - to write Environment answers in step 3,
-  - to record decisions in steps 4, 8, and 10,
+  - to record decisions in steps 4, 8, and 10, and to remove those a redesign includes
+    in step 8,
   - or when an answer changes the design,
 
   and say so each time. Otherwise your only edits are ticking its boxes, writing
-  `log.md`, and appending acceptance lines to `verification.md`.
+  `log.md`, appending acceptance lines to `verification.md`, and replacing a look
+  redesigned in the tool under `design/` in step 8.
 - One slice per run, never more.
 - Give agents paths, not pasted contents. They start with a fresh context, so a brief
   carries nothing that isn't in the plan or the slice's `.files` list: anything decided

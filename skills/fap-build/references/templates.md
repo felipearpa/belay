@@ -20,7 +20,7 @@ Status: <draft | challenged | approved> · <date of the last change>
 <What is true when this is done, in product terms. The Done when items of plan.md break it down.>
 
 ## Approach
-<The shape of the solution: which parts of the product it touches, how data flows, what is stored and what is derived. A Mermaid diagram when it crosses layers. The agreed look, when there is one: each render under `design/` with what it shows.>
+<The shape of the solution: which parts of the product it touches, how data flows, what is stored and what is derived. A Mermaid diagram when it crosses layers. The agreed look, when there is one: one line per picture under `design/` with what it shows, and `design/notes.md` for the rest.>
 
 ## Decisions
 - <Decision>. Instead of <option>: <why it lost>.
@@ -110,14 +110,14 @@ need may exist only in a conversation or a memory. Answers the user gives during
 build are appended under Environment or Decisions.
 
 When the plan changes what the person sees (a screen, a component, a state), the agreed
-look lives as images under `.fap/<slug>/design/`, one per screen or state, named for
-what they show (`2-checkout.png`, `button-states-dark.png`). Each is listed under Read
-first before the code paths, after the proposal when there is one. One Decisions bullet names them: "The agreed look is the
-set of images under `.fap/<slug>/design/`, listed under Read first: <what each shows>.
-Rendered from the design the user approved on <date>; <what in them is sample data>.
-Where the images and the prose differ, the prose in this file wins." The check of each
-task that builds a screen names its render ("on the device, the checkout step matches
-`2-checkout.png`"), so the verifier compares its capture against it.
+look lives under `.fap/<slug>/design/`, as the `design/notes.md` section below
+describes. `design/notes.md` and then each picture are listed under Read first before
+the code paths, after the proposal when there is one. One Decisions bullet points to
+them: "The agreed look is under `.fap/<slug>/design/`, described in
+`design/notes.md`. Where the pictures or the notes and the prose differ, the prose in
+this file wins." The check of each task that builds a screen names its picture ("on the
+device, the checkout step matches `2-checkout.png`"), so the verifier compares its
+capture against it.
 
 Slices: each is one `###` section, numbered in build order. The header bullets are for
 the person reading the plan, in product terms (no paths, no identifiers): `Tracer`, on
@@ -129,6 +129,38 @@ where in plain words, with at most one backticked name. A task that adds a test 
 that sentence which rule, bug, contract, or state transition the test protects. Its one
 sub-bullet, `Check`, names the build, flow, or test that proves the task. A slice is
 closed when all its tasks are ticked.
+
+## design/notes.md
+
+Written beside the pictures when the user approves a look (a screen, a component, a
+state); read with them by the agents that build and check it.
+
+```markdown
+# Design notes
+
+## Origin
+<Made in <tool> at <link or project> | Rendered in the session, no source | Supplied by the user | Not recorded>. Approved by the user on <date | not recorded>. The pictures are the approved look; the link is only the way back to edit it.
+
+## Shared values
+- <Palette, type, spacing the screens share.>
+
+## <picture file>
+Source: <source file | none>. <Width and theme it was rendered at, when it is a render of a page.>
+Shows: <the screen or state>.
+Behaves: <what a still picture can't show: motion, transitions, what a control does.>
+Sample data: <what in the picture is sample, not the product's real content.>
+```
+
+Name each picture for what it shows (`2-checkout.png`, `button-states-dark.png`). Save
+a design made in a tool that exports images with that export, and the source file the
+export gives (a screen's HTML) beside its picture. A page with no image export is
+rendered to one picture per screen or state showing the screen alone, at the width and
+theme of the device the checks capture on; the page is their source file, and the text
+explaining the mock goes into the notes, not into a picture. A look the session
+rendered with no tool keeps that render, and images the user supplies are kept as they
+are; neither has a source file. A picture and its source file are always written
+together, from the same export, and never edited by hand; one source file may serve
+several pictures, and a new export renders all of them again.
 
 ## log.md
 

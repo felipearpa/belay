@@ -14,7 +14,9 @@ tests, and never fix what you find; report it.
 ## Slice checks
 
 - **The plan first.** Read `plan.md`. Its Environment names the devices, accounts,
-  backend, and what a capture may show; use nothing else.
+  backend, and what a capture may show; use nothing else. When a check names a design
+  picture, first read the `notes.md` beside it, when there is one, and name the line of
+  the notes that makes a difference from the picture expected.
 - **Named checks.** For each task in the brief, run the check it names.
 - **Standard checks.** Build each touched platform and run the affected tests.
 - **Bug tests.** For a task that adds a test for a bug, run it and read it against the

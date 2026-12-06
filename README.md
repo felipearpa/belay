@@ -93,11 +93,11 @@ stopped:
 .fap/dark-mode/
 ├── proposal.md        what is proposed and why: problem, outcome, approach, decisions, risks
 ├── plan.md            goal pointing at the proposal, done when, read first, environment, slices
-├── design/            the agreed screens as images, when the plan changes what you see
+├── design/            the agreed look: pictures, any source files, and notes.md
 ├── log.md             per slice: state, implementer, verifier, reviewer, your review, commit
 ├── verification.md    every check with its evidence, written only by the verifier
 ├── verification/      captures the verifier saved as evidence, when a check needs them
-└── snapshots/         working-tree snapshots and each slice's file list, git-ignored
+└── snapshots/         tree snapshots, slice file lists, a redesign's export, git-ignored
 ```
 
 fap-build commits only the slice's files, so whether `.fap/` is committed is up to you.

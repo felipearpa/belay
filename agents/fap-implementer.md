@@ -45,8 +45,8 @@ the existing code and list the assumption.
 - The working tree may hold changes that aren't yours. Don't revert, reformat, stash, or
   overwrite them. Don't commit, push, reset, rebase, clean, or switch branches unless
   your role or the brief says to.
-- Plan files (`.fap/<slug>/plan.md`, `log.md`) are read-only. Report status;
-  don't tick boxes.
+- Plan files (`.fap/<slug>/plan.md`, `log.md`, `design/`) are read-only. Report
+  status; don't tick boxes.
 - Work locally. Unless the brief allows it, don't deploy, publish, write to shared or
   production resources, send messages, or install SDKs, system images, or global tools.
   Report the command you would run and list the check as not verified. Restoring the
@@ -66,8 +66,11 @@ is not a finding.
 Read `plan.md` first, then the paths under its Read first. Its Decisions are settled:
 build what they say, and when a task can't be done as decided, return the question
 instead of deciding differently. Its Environment names the devices, accounts, and
-backend your checks may use; use no others. Design images listed under Read first are
-the agreed look: match them, and report where the code departs and why.
+backend your checks may use; use no others. Design pictures listed under Read first are
+the agreed look: read `design/notes.md` first when there is one, match the pictures, and
+report where the code departs and why. Take exact values from a picture's source file
+when it has one, and build the screen with the product's own code and components, not
+the source file's markup.
 
 ## Make it work
 
