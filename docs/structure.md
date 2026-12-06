@@ -123,7 +123,7 @@ The three skills' `allowed-tools` header lets them read `slicing.md` and `templa
 | `.fap/<slug>/log.md` | Per slice: a `State` line a later session resumes from, implementer summary, verifier verdict, reviewer findings, commit, follow-ups. |
 | `.fap/<slug>/verification.md` | Record of every check, and the final check of each Done when item, written by the verifier. |
 | `.fap/<slug>/verification/` | Captures the verifier saves as evidence, when a check needs them; `verification.md` points to them. |
-| `.fap/<slug>/snapshots/s<N>.*` | The orchestrator's snapshots, self-ignored by git: `.before` and `.after*` of the working tree, and `.files`, the slice's exact file list that every brief and the commit read. Deleted with the plan. |
+| `.fap/<slug>/snapshots/` | The orchestrator's snapshots, self-ignored by git: `.before` and `.after*` of the working tree, and `.files`, the slice's exact file list that every brief and the commit read; and the export of a look the user redesigned in the tool, shown before it replaces `design/`. Deleted with the plan. |
 
 ## The loop per slice
 

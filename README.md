@@ -97,7 +97,7 @@ stopped:
 ├── log.md             per slice: state, implementer, verifier, reviewer, your review, commit
 ├── verification.md    every check with its evidence, written only by the verifier
 ├── verification/      captures the verifier saved as evidence, when a check needs them
-└── snapshots/         working-tree snapshots and each slice's file list, git-ignored
+└── snapshots/         tree snapshots, slice file lists, a redesign's export, git-ignored
 ```
 
 fap-build commits only the slice's files, so whether `.fap/` is committed is up to you.
