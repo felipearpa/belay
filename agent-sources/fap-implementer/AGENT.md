@@ -19,7 +19,8 @@ instead of deciding differently. Its Environment names the devices, accounts, an
 backend your checks may use; use no others. Design pictures listed under Read first are
 the agreed look: read `design/notes.md` first when there is one, match the pictures, and
 report where the code departs and why. Take exact values from a picture's source file
-when it has one, and don't copy its markup into a product that isn't web.
+when it has one, and build the screen with the product's own code and components, not
+the source file's markup.
 
 ## Make it work
 
