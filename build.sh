@@ -4,7 +4,8 @@
 # each CLI's skills folder, for the selection the flags describe, else the one saved in
 # install.conf, else everything, and removes what it installed earlier that the selection
 # no longer holds. --dry-run lists what that run would do, file by file, and writes
-# nothing. --render-agents writes only agents/, the files committed for the plugin.
+# nothing. --render-agents writes only agents/, antigravity/agents/ and
+# antigravity/skills/, the files committed for the Claude Code and Antigravity plugins.
 # --uninstall never reads install.conf and saves the install it keeps as the selection.
 set -euo pipefail
 
@@ -134,6 +135,12 @@ render_claude() {
   printf -- '---\n\n%s\n' "$body"
 }
 
+# Without these keys Antigravity gives an agent read-only tools and offers it as a main
+# agent; Claude Code can't load them.
+render_antigravity() {
+  render_claude | awk 'NR == 2 { print; print "tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]"; print "subagent: true"; print "mainAgent: false"; next } { print }'
+}
+
 render_codex() {
   printf '# %s\nname = "%s"\ndescription = %s\n' "$notice" "$name" "$(quoted "$description")"
   printf "\ndeveloper_instructions = '''\n%s\n'''\n" "$body"
@@ -234,6 +241,7 @@ render_into_tmp() {
     fi
     render_claude > "$tmp/$name.md"
     render_codex > "$tmp/$name.toml"
+    render_antigravity > "$tmp/$name.agy.md"
     names="${names:+$names }$name"
   done
 }
@@ -267,15 +275,15 @@ remove_unselected_links() {
   done
 }
 
-# The plugin loads agents/ as committed in git, and takes any file there for an agent;
-# git ignores .DS_Store.
-if (( render_agents )); then
-  render_into_tmp
+# Each plugin loads its agents folder as committed in git and takes any file there for an
+# agent; git ignores .DS_Store.
+write_agents() {
+  local dir="$1" suffix="$2" entry
   for name in $names; do
-    place "$tmp/$name.md" "$here/agents/$name.md"
+    place "$tmp/$name$suffix" "$dir/$name.md"
   done
-  remove_unselected_agents "$here/agents" md "$names"
-  for entry in "$here"/agents/* "$here"/agents/.[!.]* "$here"/agents/..?*; do
+  remove_unselected_agents "$dir" md "$names"
+  for entry in "$dir"/* "$dir"/.[!.]* "$dir"/..?*; do
     exists "$entry" || continue
     [[ "$(basename "$entry")" != .DS_Store ]] || continue
     if [[ -f "$entry" && "$entry" == *.md ]]; then
@@ -285,6 +293,27 @@ if (( render_agents )); then
     if (( check )); then echo "foreign: $entry (not rendered from agent-sources/)"; stale=1
     else note "$entry is not rendered from agent-sources/ and the plugin would load it as an agent; left alone"; fi
   done
+}
+
+files_in() { (cd "$1" && find . -type f ! -name .DS_Store | sed 's|^\./||' | sort); }
+
+# Antigravity's install refuses a link out of the plugin's folder, so it gets copies.
+copy_skills() {
+  local dir="$1" file
+  while IFS= read -r file; do
+    place "$here/skills/$file" "$dir/$file"
+  done < <(files_in "$here/skills")
+  [[ -d "$dir" ]] || return 0
+  while IFS= read -r file; do
+    [[ -f "$here/skills/$file" ]] || remove_placed "$dir/$file" "no skill source"
+  done < <(files_in "$dir")
+}
+
+if (( render_agents )); then
+  render_into_tmp
+  write_agents "$here/agents" .md
+  write_agents "$here/antigravity/agents" .agy.md
+  copy_skills "$here/antigravity/skills"
   (( check )) && finish_check
   exit 0
 fi
