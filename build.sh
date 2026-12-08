@@ -138,7 +138,7 @@ render_claude() {
 # Without these keys Antigravity gives an agent read-only tools and offers it as a main
 # agent; Claude Code can't load them.
 render_antigravity() {
-  render_claude | awk 'NR == 2 { print; print "tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]"; print "subagent: true"; print "mainAgent: false"; next } { print }'
+  tools="" render_claude | awk 'NR == 2 { print; print "tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]"; print "subagent: true"; print "mainAgent: false"; next } { print }'
 }
 
 render_codex() {
@@ -299,11 +299,17 @@ files_in() { (cd "$1" && find . -type f ! -name .DS_Store | sed 's|^\./||' | sor
 
 # Antigravity's install refuses a link out of the plugin's folder, so it gets copies.
 copy_skills() {
-  local dir="$1" file
+  local dir="$1" file entry
+  if [[ -L "$dir" ]]; then remove_placed "$dir" "a link"
+  elif [[ -d "$dir" ]]; then
+    while IFS= read -r entry; do
+      remove_placed "$entry" "neither a file nor a folder"
+    done < <(find "$dir" ! -type f ! -type d)
+  fi
   while IFS= read -r file; do
     place "$here/skills/$file" "$dir/$file"
   done < <(files_in "$here/skills")
-  [[ -d "$dir" ]] || return 0
+  [[ -d "$dir" && ! -L "$dir" ]] || return 0
   while IFS= read -r file; do
     [[ -f "$here/skills/$file" ]] || remove_placed "$dir/$file" "no skill source"
   done < <(files_in "$dir")
