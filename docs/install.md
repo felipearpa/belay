@@ -354,6 +354,8 @@ What works differently, or hasn't been tried:
 - **The default mode.** Run sessions with no `--mode`. In print mode (`agy -p`) with
   `--mode accept-edits`, the agents may edit but not run commands, so the implementer
   stops at its first command without a report.
-- **Installing from the GitHub URL** hasn't been tried; install from a clone.
+- **Installing from the GitHub URL** installs the repository's root, the Claude Code
+  plugin converted, whose agents can't edit, even with `/tree/<branch>/antigravity` in
+  the URL; install from a clone.
 - **Device flows through MCP servers** haven't been tried: the agents made for
   Antigravity carry no MCP servers of their own.
