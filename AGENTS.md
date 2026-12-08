@@ -2,15 +2,16 @@
 
 This repository is Markdown and four shell scripts, `get.sh`, `build.sh`, `install.sh`,
 and the `lib.sh` the last two source: agent prompts and skills that `build.sh`
-installs into Claude Code and Codex. There is no app to build and no test suite; the
-checks below are the build.
+installs into Claude Code and Codex, and that Claude Code and Antigravity also load as
+plugins. There is no app to build and no test suite; the checks below are the build.
 
 ## Checks
 
 Run them from the repository root. Check 1 is the quick one while editing; check 3
-covers it and runs before a commit, with check 4 when an agent source changed, check 5
-when `.claude-plugin/` did, and check 6 when a script did. Never run any of them against
-your real `~/.claude` or `~/.codex`.
+covers it and runs before a commit, with check 4 when an agent source or a skill
+changed, check 5 when `.claude-plugin/` did, check 6 when `antigravity/` did, and check
+7 when a script did. Never run any of them against your real `~/.claude`, `~/.codex` or
+`~/.gemini`.
 
 1. Install everything into a temporary home and confirm nothing is stale. `--all`
    ignores the selection saved in `install.conf`, so every skill and agent is checked.
@@ -63,8 +64,9 @@ your real `~/.claude` or `~/.codex`.
    rm -rf "$tmp"
    ```
 
-4. Confirm the agents committed in `agents/` match what `agent-sources/` renders to. The
-   same command runs on GitHub for every pull request and every push to `main`
+4. Confirm the files committed in `agents/`, `antigravity/agents/` and
+   `antigravity/skills/` match what `agent-sources/` and `skills/` render to. The same
+   command runs on GitHub for every pull request and every push to `main`
    (`.github/workflows/agents.yml`). It writes nothing and touches no home folder.
 
    ```bash
@@ -72,8 +74,9 @@ your real `~/.claude` or `~/.codex`.
    ```
 
    It exits 1 and names each file that is stale, missing, left from a removed source
-   (`no agent source`), or not rendered there at all (`foreign:`); the convention below
-   fixes all but the last, which is moved out of `agents/` by hand.
+   (`no agent source`, `no skill source`), or not rendered there at all (`foreign:`);
+   the convention below fixes all but the last, which is moved out of its folder by
+   hand.
 
 5. Validate the plugin manifests in `.claude-plugin/`. It needs the `claude` binary, so
    it runs here and not on GitHub; the temporary configuration folder keeps `claude`
@@ -89,7 +92,24 @@ your real `~/.claude` or `~/.codex`.
    directory warnings (no icon, `.DS_Store` files on disk that aren't committed) don't
    change the result.
 
-6. Uninstall, then update, with no terminal and no network. It installs through `get.sh`
+6. Validate the Antigravity plugin in `antigravity/`, install it, and confirm what
+   Antigravity loads. It needs `agy`, Antigravity's CLI, so it runs here and not on
+   GitHub. Antigravity has no home override, so `HOME` points at a temporary folder to
+   keep `agy` out of your real `~/.gemini`.
+
+   ```bash
+   tmp="$(mktemp -d)"
+   HOME="$tmp" agy plugin validate antigravity   # exits 0, ends with "Validation passed with 1 warning"
+   HOME="$tmp" agy plugin install antigravity   # exits 0, names the 3 skills and 6 agents it installed
+   HOME="$tmp" agy plugin list   # "belay (enabled)", source antigravity, "3 skills, 6 agents"
+   HOME="$tmp" agy agents   # prints nothing: no Belay agent is offered as a main agent
+   rm -rf "$tmp"
+   ```
+
+   The one warning accepted is that `plugin.json` has no `version`. The note that it has
+   no logo doesn't change the result.
+
+7. Uninstall, then update, with no terminal and no network. It installs through `get.sh`
    as check 3 does, removes everything with `build.sh --uninstall`, and runs the update,
    which stops saying nothing is installed; then it reinstalls, removes Claude Code
    alone, and runs the update again, which rebuilds Codex only. Run it four times: with
@@ -140,12 +160,15 @@ your real `~/.claude` or `~/.codex`.
 
 ## Conventions
 
-- Edit the sources here, never the generated files under `~/.claude` or `~/.codex`.
-- `agents/` holds generated files that are committed, because the Claude Code plugin
-  loads them as they are in git. Never edit them: edit `agent-sources/`, run
-  `./build.sh --render-agents`, and commit what it changed in `agents/` with the sources.
-  Ordinary `build.sh` runs never write there.
-- Agents name no model; every agent inherits the session's model in both CLIs.
+- Edit the sources here, never the generated files under `~/.claude`, `~/.codex` or
+  `~/.gemini`.
+- `agents/`, `antigravity/agents/` and `antigravity/skills/` hold generated files that
+  are committed, because the Claude Code plugin loads them as they are in git and
+  Antigravity installs them from a clone. Never edit them: edit `agent-sources/` or
+  `skills/`, run `./build.sh --render-agents`, and commit what it changed in those
+  folders with the sources. Ordinary `build.sh` runs never write there.
+- Agents name no model; every agent inherits the session's model in Claude Code, Codex
+  and Antigravity.
 - Agents and skills name no tool: they say "the code-metrics command" or "the duplication
   command", and a tool's name appears only in `README.md`, `docs/install.md`, and
   `docs/structure.md`.
