@@ -300,10 +300,10 @@ files_in() { (cd "$1" && find . -type f ! -name .DS_Store | sed 's|^\./||' | sor
 # Antigravity's install refuses a link out of the plugin's folder, so it gets copies.
 copy_skills() {
   local dir="$1" file entry
-  if [[ -L "$dir" ]]; then remove_placed "$dir" "a link"
-  elif [[ -d "$dir" ]]; then
+  if exists "$dir"; then
     while IFS= read -r entry; do
-      remove_placed "$entry" "neither a file nor a folder"
+      if [[ -L "$entry" ]]; then remove_placed "$entry" "a link"
+      else remove_placed "$entry" "neither a file nor a folder"; fi
     done < <(find "$dir" ! -type f ! -type d)
   fi
   while IFS= read -r file; do
