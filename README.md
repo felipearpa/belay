@@ -1,8 +1,8 @@
 # Belay
 
 An assistant that runs until it says "done" leaves you a diff too big to read. Belay
-makes Claude Code or Codex build the idea as small slices instead, one commit at a
-time.
+makes Claude Code, Codex or Antigravity build the idea as small slices instead, one
+commit at a time.
 
 **Why "Belay"?** In climbing, the belayer holds the rope from the ground: they don't
 climb, they watch each move and catch a fall. Every slice here gets one, an agent
@@ -70,6 +70,16 @@ with the command in [Codex next to the plugin](docs/install.md#codex-next-to-the
 instead of the one-line install. Read
 [what build.sh touches](docs/install.md#what-buildsh-touches) before you install.
 
+In Antigravity's App or CLI, install the plugin in the clone's `antigravity/` folder:
+
+```bash
+git clone https://github.com/felipearpa/belay.git ~/.belay   # or the clone you have
+agy plugin install ~/.belay/antigravity
+```
+
+[Antigravity](docs/install.md#antigravity) in the install guide covers updating and
+removing it, and what works differently or hasn't been tried there.
+
 ## Your first idea
 
 In a project, start with an idea:
@@ -81,10 +91,10 @@ In a project, start with an idea:
 It ends in `.fap/<slug>/proposal.md`: what is proposed and why, for you to read before
 anything is built, challenged by the three fresh agents when you ask. Run `fap-slice`
 with the slug to write the plan, then `fap-build` with the same slug once per slice
-(`/belay:fap-slice` and `/belay:fap-build` under the plugin). The read-only agents can
-also be asked for directly ("use the fap-reviewer agent on the current diff"); the
-implementer runs only inside `fap-build`. In Codex, run the skills the way Codex runs
-skills.
+(`/belay:fap-slice` and `/belay:fap-build` under the Claude Code plugin). The read-only
+agents can also be asked for directly ("use the fap-reviewer agent on the current
+diff"); the implementer runs only inside `fap-build`. In Codex, run the skills the way
+Codex runs skills; in Antigravity, the names carry no `belay:` prefix.
 
 Everything a plan needs lives next to it, so a later session resumes where the last one
 stopped:

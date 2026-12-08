@@ -1,4 +1,5 @@
-# To fix a failure, run ./build.sh --render-agents and commit agents/ with the sources.
+# To fix a failure, run ./build.sh --render-agents and commit agents/ and antigravity/
+# with the sources.
 name: Committed agents
 
 on:

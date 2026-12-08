@@ -4,7 +4,7 @@ The [README](../README.md#install) has the plugin and the one-line install. This
 has the rest: why to pick one of them for Claude Code, updating the plugin, switching to
 it from the scripts, and adding Codex next to it; then, for the scripts, where the clone
 goes, how an update finds it and when it stops, installing part of it, what `build.sh`
-writes into your home folders, uninstalling, and Codex.
+writes into your home folders, uninstalling, and Codex; and last, Antigravity's plugin.
 
 ## The plugin
 
@@ -282,3 +282,78 @@ agent that already did the work, so it keeps its context. fap-build does this wi
 implementer, the verifier, and the reviewer; Claude Code does it with SendMessage. Where
 the CLI can't address an agent that is already running, the skills start a new agent of
 that role instead and give it the slice's log entry and its list of changed files.
+
+## Antigravity
+
+Antigravity's App and CLI install Belay as a plugin from the `antigravity/` folder of a
+clone, with `agy`, Antigravity's CLI. That folder holds the three skills and the six
+agents made for Antigravity: each agent may read, edit and write files and run
+commands, and none is offered as a main agent.
+
+```bash
+git clone https://github.com/felipearpa/belay.git ~/.belay   # or the clone you have
+agy plugin install ~/.belay/antigravity
+agy plugin list   # "belay (enabled)", source antigravity, "3 skills, 6 agents"
+```
+
+Antigravity copies the folder into `~/.gemini/config/plugins/belay/` and loads it from
+there. The names carry no `belay:` prefix: the skills are `/fap-explore`, `/fap-slice`
+and `/fap-build`, and a session starts an agent by its bare name. The agents name no
+model, so each inherits the session's model. As in Claude Code, a fix round or an
+adjustment reaches the agent that already did the work, with its context.
+
+There is no update command and the plugin has no version number. Update the clone, with
+the one-line command when the scripts installed from it and with `git pull` otherwise,
+then install again: the new copy replaces the old one whole, so new files come in and
+removed ones go.
+
+```bash
+git -C ~/.belay pull
+agy plugin install ~/.belay/antigravity
+```
+
+To remove it:
+
+```bash
+agy plugin uninstall belay   # removes ~/.gemini/config/plugins/belay/
+agy plugin list              # no belay
+```
+
+`agy plugin uninstall` says "Uninstalled plugin" even for a name that isn't installed,
+so `agy plugin list` is what confirms it. It leaves `~/.gemini/config/import_manifest.json`
+with no imports and an empty `~/.gemini/config/plugins/`. Running `agy` with Belay
+installed creates an empty `~/.gemini/antigravity-cli/plugin_data/belay/`, and a
+session may create an empty `~/.gemini/sandbox/profiles/`; the removal leaves both, and
+you can delete them.
+
+Install Belay in Antigravity only from `antigravity/`, not from the repository root and
+not by importing the Claude Code plugin with `agy plugin import`. What a mix leaves
+depends on which came last:
+
+- **The root last.** It replaces Belay with the converted Claude Code plugin, under the
+  same name, `belay`, whose agents can't edit files or run commands and are offered as
+  main agents.
+- **The import last.** It only stages the Claude Code plugin, and `agy plugin list`
+  names the source `claude-code`; whether a session then loads it hasn't been tried.
+- **`antigravity/` last.** `agy plugin list` still names the source `claude-code`,
+  while the installed files are the ones from `antigravity/`.
+
+In each case, remove Belay and install it again:
+
+```bash
+agy plugin uninstall belay
+agy plugin install ~/.belay/antigravity   # agy plugin list: source antigravity
+```
+
+The scripts don't install into Antigravity, and its copy holds no script: the one-line
+command and `build.sh` never touch `~/.gemini`, so after an update, install again.
+
+What works differently, or hasn't been tried:
+
+- **The App and the CLI only.** Antigravity's IDE and its extensions haven't been tried.
+- **The default mode.** Run sessions with no `--mode`. In print mode (`agy -p`) with
+  `--mode accept-edits`, the agents may edit but not run commands, so the implementer
+  stops at its first command without a report.
+- **Installing from the GitHub URL** hasn't been tried; install from a clone.
+- **Device flows through MCP servers** haven't been tried: the agents made for
+  Antigravity carry no MCP servers of their own.
