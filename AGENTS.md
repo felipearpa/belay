@@ -9,8 +9,9 @@ checks below are the build.
 
 Run them from the repository root. Check 1 is the quick one while editing; check 3
 covers it and runs before a commit, with check 4 when an agent source changed, check 5
-when `.claude-plugin/` did, and check 6 when a script did. Never run any of them against
-your real `~/.claude` or `~/.codex`.
+when `.claude-plugin/` did, check 6 when that, `skills/` or `agents/` did, and check 7
+when a script did. Never run any of them against your real `~/.claude`, `~/.codex` or
+`~/.gemini`.
 
 1. Install everything into a temporary home and confirm nothing is stale. `--all`
    ignores the selection saved in `install.conf`, so every skill and agent is checked.
@@ -89,7 +90,26 @@ your real `~/.claude` or `~/.codex`.
    directory warnings (no icon, `.DS_Store` files on disk that aren't committed) don't
    change the result.
 
-6. Uninstall, then update, with no terminal and no network. It installs through `get.sh`
+6. Install into Antigravity and validate what it installed. It needs `agy`, Antigravity's
+   CLI, so it runs here and not on GitHub. Antigravity has no home override, so `HOME`
+   points at a temporary folder to keep `agy` out of your real `~/.gemini`. The
+   repository has no Antigravity manifest: `agy plugin install` converts the Claude Code
+   plugin, so `agy plugin validate .` on the repository fails, and the check validates
+   the converted copy instead.
+
+   ```bash
+   tmp="$(mktemp -d)"
+   HOME="$tmp" agy plugin install .   # exits 0, names the 3 skills and 6 agents it installed
+   HOME="$tmp" agy plugin list   # "belay (enabled)", source claude-code, "3 skills, 6 agents"
+   HOME="$tmp" agy plugin validate "$tmp/.gemini/config/plugins/belay"   # exits 0, ends with "Validation passed with 2 warnings"
+   rm -rf "$tmp"
+   ```
+
+   The two warnings accepted are that `AGENTS.md` is never loaded as a plugin rule and
+   that `plugin.json` has no `version`. The note that it has no logo doesn't change the
+   result.
+
+7. Uninstall, then update, with no terminal and no network. It installs through `get.sh`
    as check 3 does, removes everything with `build.sh --uninstall`, and runs the update,
    which stops saying nothing is installed; then it reinstalls, removes Claude Code
    alone, and runs the update again, which rebuilds Codex only. Run it four times: with
