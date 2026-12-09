@@ -170,6 +170,7 @@ session can resume from the file.
 ```markdown
 ## Slice 1: <title> — <date>
 State: <implementing | fixing round N | awaiting review | closed>
+Run: <the CLI and the session's model; per agent started, its tool calls, tokens, and duration where the CLI reports them>
 
 ### Implementer
 <Status per task in one line each; file count and a summary, with the path of the slice's `.files` list; assumptions.>
