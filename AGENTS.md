@@ -169,9 +169,9 @@ changed, check 5 when `.claude-plugin/` did, check 6 when `antigravity/` did, an
   folders with the sources. Ordinary `build.sh` runs never write there.
 - Agents name no model; every agent inherits the session's model in Claude Code, Codex
   and Antigravity.
-- Agents and skills name no tool: they say "the code-metrics command" or "the duplication
-  command", and a tool's name appears only in `README.md`, `docs/install.md`, and
-  `docs/structure.md`.
+- Agents and skills name no tool a project chooses for itself: they say "the
+  code-metrics command" or "the duplication command", and such a tool's name appears
+  only in `README.md`, `docs/install.md`, and `docs/structure.md`.
 - Diagrams are Mermaid blocks only, so GitHub renders them without image files. The one
   image is the author's felipearpa mark in `assets/`, and the one raw HTML block is the
   README's signature that shows it.

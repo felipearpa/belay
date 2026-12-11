@@ -19,7 +19,7 @@ flowchart LR
     AGY["antigravity/<br/>plugin.json · agents/*.md · skills/<br/>Antigravity's plugin, rendered, committed; never edited"]
     subgraph AG["agent-sources/"]
       COMMON["common.md<br/>contract every agent shares"]
-      IMPL["fap-implementer/AGENT.md<br/>writes one slice, builds in pieces"]
+      IMPL["fap-implementer/AGENT.md<br/>writes one slice"]
       VER["fap-verifier/AGENT.md<br/>reruns the checks, writes verification.md"]
       REV["fap-reviewer/AGENT.md<br/>reviews the diff, read-only"]
       RF["fap-reuse-finder/AGENT.md<br/>what already exists to reuse"]
@@ -95,7 +95,7 @@ flowchart LR
 | `agents/*.md` | The six agents as `build.sh --render-agents` renders them for Claude Code, with `common.md` inserted, committed because the plugin loads them from git as they are. The second line of each names `agent-sources/` as the place to edit. Never edited: after a source changes, rerun `--render-agents` and commit both. |
 | `.github/workflows/agents.yml` | On every pull request and every push to `main`, runs `./build.sh --render-agents --check` on Linux with read-only permissions, so a commit whose `agents/` or `antigravity/` doesn't match its sources fails. It never commits. |
 | `agent-sources/common.md` | What every agent follows: priorities (a brief never overrides the project's instruction files or your own rules), how it learns the project, how it returns questions, what it must not touch. |
-| `agent-sources/fap-implementer/AGENT.md` | Builds one slice in pieces, building between pieces, and verifies what the brief names. |
+| `agent-sources/fap-implementer/AGENT.md` | Builds one slice and verifies what the brief names. |
 | `agent-sources/fap-verifier/AGENT.md` | With a fresh context, reruns every check and device flow. The only agent that writes `verification.md`. |
 | `agent-sources/fap-reviewer/AGENT.md` | Reviews a slice against its plan, or the whole diff at the end for simplification and for where it departs from the proposal. When the project has a code-metrics command, groups its flagged functions as split, test first (with the rule named), or leave. Never edits. |
 | `agent-sources/fap-reuse-finder/AGENT.md` | Reads the proposal and the code it names and reports what already exists that solves part of it or resembles it, and whether to extend it. Read-only. |
