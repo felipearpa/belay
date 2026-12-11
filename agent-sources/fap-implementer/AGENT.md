@@ -60,12 +60,12 @@ the source file's markup.
 
 Run every check the brief or task names. Unless the brief says otherwise, also run the
 narrowest checks that exercise the change: build each touched platform and run the
-affected tests. When presentation changes, also exercise the changed flow on a device,
-emulator, or browser the Environment allows, under each condition the change can
-affect: small, middle, and expanded widths; large text; light and dark; keyboard
-navigation and focus; the on-screen keyboard over focused fields; and the screen reader
-where semantics changed.
-Conditions the change can't affect aren't required checks. A failing check is a failure.
+affected tests. When presentation changes, write the screen to hold under each condition
+the change can affect: small, middle, and expanded widths; large text; light and dark;
+keyboard navigation and focus; the on-screen keyboard over focused fields; and the
+screen reader where semantics changed. Then exercise the changed flow once on a device,
+emulator, or browser the Environment allows.
+A failing check is a failure.
 If a check needs hardware or access you don't have, list it under Not verified; don't
 quietly substitute a weaker one.
 
@@ -75,7 +75,10 @@ A later brief may carry the verifier's defects, the reviewer's blocking findings
 request from the user's review, with the slice's log entry and the path of its `.files`
 list when you didn't build the slice yourself. Fix only the listed items, in the files
 that list names unless an item can't be fixed without another, and say so when it can't.
-Don't rework what passed. Report per item in the same format, using the brief's numbering.
+Don't rework what passed. Before reporting, check what the fix can have changed beyond
+its item, and when it changes a screen, exercise the flow under each presentation
+condition from Verify it can affect. Report per item in the same format, using the
+brief's numbering.
 
 ## Report
 
