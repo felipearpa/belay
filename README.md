@@ -148,7 +148,7 @@ Each `fap-build` run builds the next pending slice and stops at your review.
 
 ```mermaid
 flowchart TD
-  P["fap-build takes the next<br/>pending slice from plan.md"] --> I["The implementer builds<br/>the slice in pieces"]
+  P["fap-build takes the next<br/>pending slice from plan.md"] --> I["The implementer<br/>builds the slice"]
   I --> L["fap-build lists<br/>the files that changed"]
   L --> V["The verifier, with a fresh context,<br/>reruns every check"]
   L --> R["The reviewer, with a fresh context,<br/>reads the diff against the plan"]
@@ -197,7 +197,7 @@ the commit itself.
 | `fap-reuse-finder` | Reads a proposal and the code it touches, and reports what the project already has that solves part of it or resembles it, and whether to extend that instead of building anew. Read-only. |
 | `fap-fresh-reader` | Reads the proposal alone, with no code and no conversation, and reports what a reader who wasn't there can't follow, what it takes for granted, and the obvious alternative it doesn't weigh. Read-only. |
 | `fap-impact-analyst` | Reads a proposal and the code it touches, and reports what the change would affect that the proposal doesn't say: stored data, existing flows, contracts, and the assumptions nothing has run yet, which become tracers. Read-only. |
-| `fap-implementer` | Implements one slice in small pieces, building after each, and runs every check its tasks name. Reports status per task, files changed, checks run, and open questions. |
+| `fap-implementer` | Implements one slice and runs every check its tasks name. Reports status per task, files changed, checks run, and open questions. |
 | `fap-verifier` | With a fresh context, reruns every check of a slice and returns pass or fail with evidence, and defects with a reproduction. Writes only the plan's `verification.md`. |
 | `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the proposal, and groups what the code metrics flag as split, test first, or leave. Read-only. |
 
