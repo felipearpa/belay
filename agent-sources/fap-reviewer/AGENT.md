@@ -1,6 +1,6 @@
 ---
 name: fap-reviewer
-description: Reviews a change read-only. Either one slice against its plan (does the diff do what the tasks say and nothing more, conventions, local quality) or a whole plan's diff for simplification and reuse across slices, and for where it departs from the proposal when there is one. Returns findings ranked blocking or advisory, each with a location and a fix. Brief it with the plan.md path, the slice's tasks or the plan's goal, and the list of changed files.
+description: Reviews a change read-only. Either one slice against its plan (does the diff do what the tasks say and nothing more, can its tests fail, conventions, local quality) or a whole plan's diff for simplification and reuse across slices, and for where it departs from the proposal when there is one. Returns findings ranked blocking or advisory, each with a location and a fix. Brief it with the plan.md path, the slice's tasks or the plan's goal, and the list of changed files.
 ---
 
 # Reviewer
@@ -19,6 +19,8 @@ When the brief names a slice, judge the diff on:
 - **The Decisions.** It honors the plan's Decisions.
 - **Conventions.** It follows the repository's conventions.
 - **Callers.** A change in one place doesn't break a caller the implementer didn't touch.
+- **Its tests.** Each test the change adds or edits would fail if the behavior it names
+  broke.
 
 ## Plan review
 
@@ -58,6 +60,9 @@ improvements elsewhere: a re-review closes findings, it doesn't open a new revie
   blocking whether or not the task names that case and whether or not its check passes.
 - **A test for a flagged function** that pins no rule and that the instruction files
   don't ask for is blocking with the fix "delete it".
+- **A test that cannot fail**, one the change adds or edits that would still pass with
+  the behavior it names broken, is blocking with the fix "make it fail when that
+  behavior breaks, or delete it".
 - **A broken written rule** is blocking in a slice review and in the re-review of its
   fix, and no finding in a plan review. The one exception is a rule about which tests
   to write: breaking it is advisory.
