@@ -373,10 +373,10 @@ another. On a plan's first slice, when that bullet is missing, `fap-build` asks 
 whether every agent stays on the default and, if not, which model the implementer, the
 verifier, and the reviewer each run on, naming the values the CLI's agent call accepts
 as the CLI lists them. It writes the answer in the bullet, the default included, and
-later slices ask nothing. Ask during a plan to
-change a role's model and it rewrites the bullet; when a recorded model can't be used,
-it stops and asks which to use. Each slice's `Run:` line in the log names the model
-every agent was started on, as asked for, not the version it resolved to.
+later slices ask nothing. Ask during a plan to change a role's model and it rewrites the
+bullet; when a recorded model can't be used, it stops and asks which to use. Each
+slice's `Run:` line in the log names the model every agent was started on, as asked for,
+not the version it resolved to.
 
 Claude Code has two environment variables for subagents' models:
 
