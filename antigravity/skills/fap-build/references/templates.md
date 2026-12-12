@@ -69,7 +69,9 @@ Outcome: <What is true when the plan is done, in product terms.>
 ## Environment
 - <One fact per bullet: a device with its OS or API level, an account, the backend or
   build variant, what may be written and what to clean up, whether captures may show
-  real account data, anything else the checks need.>
+  real account data, anything else the checks need. One bullet names the model the
+  implementer, the verifier and the reviewer each run on, `default` for the CLI's
+  default, that the user chose it, and the date.>
 
 ## Slices
 
