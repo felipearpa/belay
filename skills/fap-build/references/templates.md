@@ -195,7 +195,7 @@ and whether it was also recorded in plan.md; finally "Approved".>
 ```
 
 After the last slice, one more entry headed `## Plan review — <date>` with the same
-Reviewer, Verifier, and Commit sections.
+`Run:` line and Reviewer, Verifier, and Commit sections.
 
 The `State` line is what a later session resumes from: `fap-build` sets it at every
 transition and treats any slice whose state isn't `closed` as the one to continue.
