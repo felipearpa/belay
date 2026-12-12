@@ -11,7 +11,10 @@ This session coordinates; the agents do the work. `fap-implementer` writes code,
 `fap-verifier` checks it, `fap-reviewer` reads it; this session commits it. The plan lives
 in the repository at `.fap/<slug>/plan.md`, written with `fap-slice`. Agents don't edit the
 plan files, and this session doesn't edit product code. Start each agent by the name this
-session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin.
+session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin;
+and on the model the plan's Environment gives its role, when it gives one. Give each agent
+started its part of the log entry's `Run:` line when it first reports, and update it to
+the agent's totals each time it reports again.
 
 Each run builds one slice, the next pending one, and stops at the user's review before
 closing it. The user runs this skill again for the next slice.
