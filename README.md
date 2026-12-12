@@ -201,7 +201,12 @@ the commit itself.
 | `fap-verifier` | With a fresh context, reruns every check of a slice and returns pass or fail with evidence, and defects with a reproduction. Writes only the plan's `verification.md`. |
 | `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the proposal, and groups what the code metrics flag as split, test first, or leave. Read-only. |
 
-Every agent runs on the session's model.
+No agent or skill names a model. An agent runs on the CLI's default, normally the
+session's model, unless the plan's Environment gives its role another: on a plan's first
+slice `fap-build` asks once which model the implementer, the verifier, and the reviewer
+run on, offering the models the CLI offers, and writes the answer there. You can build
+on Opus and have the reviewer run on Fable. Each slice's log names the model every agent
+was started on.
 
 ## Tests and metrics
 

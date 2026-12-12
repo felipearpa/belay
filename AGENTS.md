@@ -167,8 +167,9 @@ changed, check 5 when `.claude-plugin/` did, check 6 when `antigravity/` did, an
   Antigravity installs them from a clone. Never edit them: edit `agent-sources/` or
   `skills/`, run `./build.sh --render-agents`, and commit what it changed in those
   folders with the sources. Ordinary `build.sh` runs never write there.
-- Agents name no model; every agent inherits the session's model in Claude Code, Codex
-  and Antigravity.
+- Agents and skills name no model. An agent runs on the CLI's default unless the plan's
+  Environment gives its role another, which the owner chose; a model's name appears only
+  in `README.md`, `docs/install.md`, and `docs/structure.md`.
 - Agents and skills name no tool a project chooses for itself: they say "the
   code-metrics command" or "the duplication command", and such a tool's name appears
   only in `README.md`, `docs/install.md`, and `docs/structure.md`.
