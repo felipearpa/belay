@@ -69,7 +69,9 @@ Outcome: <What is true when the plan is done, in product terms.>
 ## Environment
 - <One fact per bullet: a device with its OS or API level, an account, the backend or
   build variant, what may be written and what to clean up, whether captures may show
-  real account data, anything else the checks need.>
+  real account data, anything else the checks need. One bullet names the model the
+  implementer, the verifier and the reviewer each run on, `default` for the CLI's
+  default, that the user chose it, and the date.>
 
 ## Slices
 
@@ -170,7 +172,7 @@ session can resume from the file.
 ```markdown
 ## Slice 1: <title> — <date>
 State: <implementing | fixing round N | awaiting review | closed>
-Run: <the CLI and the session's model; per agent started, its tool calls, tokens, and duration where the CLI reports them>
+Run: <the CLI and the session's model; per agent started, its role, the model it was started on or `default`, and its tool calls, tokens, and duration where the CLI reports them>
 
 ### Implementer
 <Status per task in one line each; file count and a summary, with the path of the slice's `.files` list; assumptions.>
@@ -193,7 +195,7 @@ and whether it was also recorded in plan.md; finally "Approved".>
 ```
 
 After the last slice, one more entry headed `## Plan review — <date>` with the same
-Reviewer, Verifier, and Commit sections.
+`Run:` line and Reviewer, Verifier, and Commit sections.
 
 The `State` line is what a later session resumes from: `fap-build` sets it at every
 transition and treats any slice whose state isn't `closed` as the one to continue.

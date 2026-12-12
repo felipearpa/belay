@@ -11,7 +11,13 @@ This session coordinates; the agents do the work. `fap-implementer` writes code,
 `fap-verifier` checks it, `fap-reviewer` reads it; this session commits it. The plan lives
 in the repository at `.fap/<slug>/plan.md`, written with `fap-slice`. Agents don't edit the
 plan files, and this session doesn't edit product code. Start each agent by the name this
-session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin.
+session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin;
+and on the model the plan's Environment gives its role, when it gives one. An agent that
+can't start on that model isn't started on another: say the model can't be used here,
+ask which to use, and rewrite Environment's models bullet with the answer. When the user
+asks to change a role's model, rewrite the bullet; the next agent started uses it. Give
+each agent started its part of the log entry's `Run:` line when it first reports, and
+update it to the agent's totals each time it reports again.
 
 Each run builds one slice, the next pending one, and stops at the user's review before
 closing it. The user runs this skill again for the next slice.
@@ -102,6 +108,16 @@ entry with `State: implementing` and resume at step 5.
   account to use and whether captures showing real account data may be saved in the
   repository. Write every answer into the Environment section, so the next slice and
   the next session don't ask again.
+- When this session's call to start an agent takes a model and Environment has no
+  bullet giving each role's model, ask in that same question whether every agent stays
+  on the CLI's default; if not, ask for the implementer, the verifier and the reviewer
+  each, naming in the question's text the default and every value the call accepts, as
+  the CLI lists them. Write the answer as one Environment bullet, the default included,
+  naming each role's model, that the user chose it, and the date.
+- When the bullet gives a model the call doesn't accept, say it can't be used here, ask
+  in that same question which to use, and rewrite the bullet with the answer. When the
+  call takes no model, ask nothing about models; if the plan has a models bullet, say it
+  can't be applied in this CLI and that every agent runs on the default.
 
 The implementer and the verifier read these from the plan.
 
@@ -336,7 +352,8 @@ Show:
 - Don't write or fix product code in this session. Send fixes back to the implementer.
 - The commit in step 9 is the one git write this session makes.
 - Edit `plan.md` only
-  - to write Environment answers in step 3,
+  - to write Environment answers in step 3, and rewrite the models bullet when the
+    user changes a model or one can't be used,
   - to record decisions in steps 4, 8, and 10, and to remove those a redesign includes
     in step 8,
   - or when an answer changes the design,
