@@ -12,13 +12,13 @@ that didn't write the code and reruns every check before you decide.
 flowchart LR
   subgraph T["1 · Think"]
     direction TB
-    I(["You bring an idea"]) --> E["fap-explore thinks it<br/>through with you and<br/>writes proposal.md"]
-    E --> CH["3 fresh agents challenge<br/>the proposal, when you ask"]
+    I(["You bring an idea"]) --> E["fap-explore thinks it<br/>through with you and<br/>starts plan.md"]
+    E --> CH["3 fresh agents challenge<br/>the idea, when you ask"]
     CH --> A(["You approve it"])
   end
   subgraph P["2 · Plan"]
     direction TB
-    S["fap-slice writes plan.md<br/>and cuts it into slices"] --> O(["You give the OK"])
+    S["fap-slice adds specs<br/>and slices to plan.md"] --> O(["You give the OK"])
   end
   subgraph B["3 · Build, once per slice"]
     direction TB
@@ -26,15 +26,15 @@ flowchart LR
     Y --> C["fap-build commits<br/>the slice"]
     C -- "next slice" --> FB
   end
-  T -- "proposal.md" --> P
-  P -- "plan.md" --> B
+  T -- "plan.md, the idea" --> P
+  P -- "plan.md, with slices" --> B
 ```
 
 What Belay does differently comes down to three things:
 
 - **Nothing is built before the plan is challenged.** Three agents that weren't in the
-  conversation read the proposal: one for what the project already has, one for what a
-  reader who wasn't there can't follow, one for what the change would affect.
+  conversation read the idea in `plan.md`: one for what the project already has, one for
+  what a reader who wasn't there can't follow, one for what the change would affect.
 - **The agent that writes a slice never grades it.** A verifier with a fresh context
   reruns every check and writes down its evidence, and a reviewer reads the diff against
   the plan.
@@ -80,6 +80,11 @@ agy plugin install ~/.belay/antigravity
 [Antigravity](docs/install.md#antigravity) in the install guide covers updating and
 removing it, and what works differently or hasn't been tried there.
 
+**Before you update Belay**, however you installed it, finish every plan started with
+the version you have, including one written and not yet built. An older plan has two
+files, `proposal.md` and `plan.md`, or `plan.md` alone when it was written from a goal,
+and the new skills look for numbered specs that it doesn't have.
+
 ## Your first idea
 
 In a project, start with an idea:
@@ -88,21 +93,21 @@ In a project, start with an idea:
 /fap-explore add a dark mode to the settings screen
 ```
 
-It ends in `.fap/<slug>/proposal.md`: what is proposed and why, for you to read before
+It ends in `.fap/<slug>/plan.md`: what is proposed and why, for you to read before
 anything is built, challenged by the three fresh agents when you ask. Run `fap-slice`
-with the slug to write the plan, then `fap-build` with the same slug once per slice
-(`/belay:fap-slice` and `/belay:fap-build` under the Claude Code plugin). The read-only
-agents can also be asked for directly ("use the fap-reviewer agent on the current
-diff"); the implementer runs only inside `fap-build`. In Codex, run the skills the way
-Codex runs skills; in Antigravity, the names carry no `belay:` prefix.
+with the slug to add the specs and slices to that file, then `fap-build` with the same
+slug once per slice (`/belay:fap-slice` and `/belay:fap-build` under the Claude Code
+plugin). The read-only agents can also be asked for directly ("use the fap-reviewer
+agent on the current diff"); the implementer runs only inside `fap-build`. In Codex, run
+the skills the way Codex runs skills; in Antigravity, the names carry no `belay:`
+prefix.
 
 Everything a plan needs lives next to it, so a later session resumes where the last one
 stopped:
 
 ```text
 .fap/dark-mode/
-├── proposal.md        what is proposed and why: problem, outcome, approach, decisions, risks
-├── plan.md            goal pointing at the proposal, done when, read first, environment, slices
+├── plan.md            what is proposed and why, then its specs, environment and slices
 ├── design/            the agreed look: pictures, any source files, and notes.md
 ├── log.md             per slice: state, implementer, verifier, reviewer, your review, commit
 ├── verification.md    every check with its evidence, written only by the verifier
@@ -120,17 +125,18 @@ The agents know nothing about your project until you tell them; see
 ### A slice
 
 A plan is a list of slices. Each one is small enough to read in one sitting and ends in
-something you can see in the product, and every task carries the check that proves it.
-This is what one looks like in `plan.md` (an illustration, not a real plan):
+something you can see in the product. Every task names the specs it serves, which are
+the numbered behaviors the finished work must show, and carries the check that proves
+it. This is what one looks like in `plan.md` (an illustration, not a real plan):
 
 ```markdown
 ### 1. Dark mode on the settings screen
 - Tracer: the theme choice reaches every screen from one stored setting
 - You will see: a Dark mode switch in Settings that recolors the app at once
 
-- [x] 1.1 Store the theme choice with a light default.
+- [x] 1.1 (S1) Store the theme choice with a light default.
   - Check: on the emulator, the choice survives an app restart.
-- [ ] 1.2 Add the Dark mode switch to the settings screen.
+- [ ] 1.2 (S1, S2) Add the Dark mode switch to the settings screen.
   - Check: on the emulator, the switch recolors Settings in both themes.
 ```
 
@@ -161,7 +167,7 @@ flowchart TD
   AP -- "Not yet: you ask for<br/>adjustments, no limit" --> ADJ["The implementer adjusts it and<br/>the verifier reruns what it affects"]
   ADJ --> U
   AP -- "Yes" --> C["fap-build commits the slice,<br/>ticks its tasks, closes the log"]
-  C -- "Last slice" --> PR["A reviewer reads the whole diff and<br/>a verifier checks every Done when item"]
+  C -- "Last slice" --> PR["A reviewer reads the whole diff and<br/>a verifier checks every spec"]
 ```
 
 - The implementer reports what it changed, but `fap-build` takes the file list from
@@ -174,8 +180,8 @@ flowchart TD
 - As a slice closes, `fap-build` suggests adding to your instruction file any rule you
   stated that would hold outside the plan.
 - After the last slice, a reviewer reads the whole plan's diff for simplification and
-  reuse, and for where it departs from the proposal, and a verifier checks each Done
-  when item against the product.
+  reuse, and for where it departs from the plan, and a verifier checks each spec against
+  the product.
 
 ## The pieces
 
@@ -184,22 +190,23 @@ Everything Belay installs is a skill or an agent.
 reading order.
 
 The three skills are the flow in the first diagram. `fap-explore` thinks an idea through
-with you and writes the proposal; it builds nothing. `fap-slice` turns a proposal, or a
-goal, into `plan.md` and stops at your OK. `fap-build` builds the next pending slice,
-waits for your review, then commits it and tracks progress under `.fap/<slug>/`.
+with you and writes it in `plan.md`; it builds nothing. `fap-slice` adds the specs and
+slices to that file, or writes it whole from a goal, and stops at your OK. `fap-build`
+builds the next pending slice, waits for your review, then commits it and tracks
+progress under `.fap/<slug>/`.
 
 The agents are leaf workers: none calls another. `fap-explore` starts the first three
-to challenge a proposal; `fap-build` starts the other three for each slice and makes
+to challenge an idea; `fap-build` starts the other three for each slice and makes
 the commit itself.
 
 | Agent | What it does |
 | --- | --- |
-| `fap-reuse-finder` | Reads a proposal and the code it touches, and reports what the project already has that solves part of it or resembles it, and whether to extend that instead of building anew. Read-only. |
-| `fap-fresh-reader` | Reads the proposal alone, with no code and no conversation, and reports what a reader who wasn't there can't follow, what it takes for granted, and the obvious alternative it doesn't weigh. Read-only. |
-| `fap-impact-analyst` | Reads a proposal and the code it touches, and reports what the change would affect that the proposal doesn't say: stored data, existing flows, contracts, and the assumptions nothing has run yet, which become tracers. Read-only. |
+| `fap-reuse-finder` | Reads the idea in `plan.md` and the code it touches, and reports what the project already has that solves part of it or resembles it, and whether to extend that instead of building anew. Read-only. |
+| `fap-fresh-reader` | Reads the idea in `plan.md` alone, with no code and no conversation, and reports what a reader who wasn't there can't follow, what it takes for granted, and the obvious alternative it doesn't weigh. Read-only. |
+| `fap-impact-analyst` | Reads the idea in `plan.md` and the code it touches, and reports what the change would affect that the plan doesn't say: stored data, existing flows, contracts, and the assumptions nothing has run yet, which become tracers. Read-only. |
 | `fap-implementer` | Implements one slice and runs every check its tasks name. Reports status per task, files changed, checks run, and open questions. |
 | `fap-verifier` | With a fresh context, reruns every check of a slice and returns pass or fail with evidence, and defects with a reproduction. Writes only the plan's `verification.md`. |
-| `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the proposal, and groups what the code metrics flag as split, test first, or leave. Read-only. |
+| `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the plan, and groups what the code metrics flag as split, test first, or leave. Read-only. |
 
 No agent or skill names a model. An agent runs on the CLI's default, normally the
 session's model, unless the plan's Environment gives its role another: on a plan's first

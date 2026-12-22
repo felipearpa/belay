@@ -23,15 +23,15 @@ flowchart LR
       VER["fap-verifier/AGENT.md<br/>reruns the checks, writes verification.md"]
       REV["fap-reviewer/AGENT.md<br/>reviews the diff, read-only"]
       RF["fap-reuse-finder/AGENT.md<br/>what already exists to reuse"]
-      FR["fap-fresh-reader/AGENT.md<br/>reads the proposal alone"]
+      FR["fap-fresh-reader/AGENT.md<br/>reads the idea in plan.md alone"]
       IA["fap-impact-analyst/AGENT.md<br/>what the change would affect"]
     end
     subgraph SK["skills/"]
-      EXPL["fap-explore/SKILL.md<br/>think before building, write proposal.md"]
-      PLAN["fap-slice/SKILL.md<br/>plan.md, ready to build"]
+      EXPL["fap-explore/SKILL.md<br/>think before building, start plan.md"]
+      PLAN["fap-slice/SKILL.md<br/>specs and slices in plan.md, ready to build"]
       FB["fap-build/SKILL.md<br/>run the loop on the next slice, with your review"]
       SLI["fap-slice/references/slicing.md<br/>how slices are cut, the tracer"]
-      TPL["fap-build/references/templates.md<br/>proposal.md, plan.md, log.md, verification.md"]
+      TPL["fap-build/references/templates.md<br/>plan.md, design/notes.md, log.md, verification.md"]
     end
   end
 
@@ -45,7 +45,7 @@ flowchart LR
 
   subgraph REPO["Each repository"]
     AGENTS["AGENTS.md<br/>build, test, code metrics, duplication, conventions"]
-    FAP[".fap/slug/<br/>proposal.md · plan.md · design/ · log.md · verification.md · verification/ · snapshots/"]
+    FAP[".fap/slug/<br/>plan.md · design/ · log.md · verification.md · verification/ · snapshots/"]
   end
 
   COMMON --> IMPL & VER & REV & RF & FR & IA
@@ -66,9 +66,9 @@ flowchart LR
   SLI & TPL --> PLAN
   TPL --> FB & EXPL
   PLAN -. "plan" .-> FB
-  EXPL -. "proposal" .-> PLAN
+  EXPL -. "plan with no slices" .-> PLAN
   EXPL -- "writes" --> FAP
-  EXPL -- "challenges the proposal with" --> CA
+  EXPL -- "challenges the idea with" --> CA
   PLAN -- "writes" --> FAP
   FB -- "writes and reads" --> FAP
   FB -- "orchestrates" --> CA
@@ -79,8 +79,8 @@ flowchart LR
 
 | File | What it does |
 | --- | --- |
-| `README.md` | What the system is, why it is called Belay, and how it differs, then the plugin and the one-line install and picking one for Claude Code, the Antigravity plugin, your first idea, how it works (what a slice and a tracer are, one slice end to end), the pieces, tests and metrics, how to make it yours, credits, the license with its exception for the felipearpa mark, and the signature that shows the mark. |
-| `docs/install.md` | The install in full: the plugin (why to pick it or the scripts for Claude Code, not both, updating it, switching to it from the scripts, Codex next to it), then for the scripts where the clone goes, how an update finds it and when it stops, installing part of it, what `build.sh` writes into your home folders, uninstalling, the optional code-metrics and duplication tools, and Codex; then Antigravity's plugin: installing it from a clone's `antigravity/`, updating and removing it, not mixing it with the Claude Code plugin's conversion, and what works differently or hasn't been tried there. |
+| `README.md` | What the system is, why it is called Belay, and how it differs, then the plugin and the one-line install and picking one for Claude Code, the Antigravity plugin, finishing open plans before an update, your first idea, how it works (what a slice and a tracer are, one slice end to end), the pieces, tests and metrics, how to make it yours, credits, the license with its exception for the felipearpa mark, and the signature that shows the mark. |
+| `docs/install.md` | The install in full: finishing open plans before an update; the plugin (why to pick it or the scripts for Claude Code, not both, updating it, switching to it from the scripts, Codex next to it), then for the scripts where the clone goes, how an update finds it and when it stops, installing part of it, what `build.sh` writes into your home folders, uninstalling, the optional code-metrics and duplication tools, and Codex; then Antigravity's plugin: installing it from a clone's `antigravity/`, updating and removing it, not mixing it with the Claude Code plugin's conversion, and what works differently or hasn't been tried there. |
 | `assets/` | The felipearpa mark the README's signature shows, ink and white: `felipearpa-horizontal.svg` and `felipearpa-horizontal-white.svg`, unedited copies of the files in the author's logo kit, recopied by hand when the kit changes. Its `README.md` says the mark is not under the license and stays the author's. |
 | `.claude-plugin/marketplace.json` | Makes the repository a marketplace named `belay` that offers one plugin, `belay`, whose source is the repository root (`./`). Written by hand; lists no skills or agents. |
 | `.claude-plugin/plugin.json` | The plugin's name and description, with no `version`, so every commit is an update. Claude Code finds the skills and agents in the default `skills/` and `agents/` folders. |
@@ -97,15 +97,15 @@ flowchart LR
 | `agent-sources/common.md` | What every agent follows: priorities (a brief never overrides the project's instruction files or your own rules), how it learns the project, how it returns questions, what it must not touch. |
 | `agent-sources/fap-implementer/AGENT.md` | Builds one slice and verifies what the brief names. |
 | `agent-sources/fap-verifier/AGENT.md` | With a fresh context, reruns every check and device flow. The only agent that writes `verification.md`. |
-| `agent-sources/fap-reviewer/AGENT.md` | Reviews a slice against its plan, or the whole diff at the end for simplification and for where it departs from the proposal. When the project has a code-metrics command, groups its flagged functions as split, test first (with the rule named), or leave. Never edits. |
-| `agent-sources/fap-reuse-finder/AGENT.md` | Reads the proposal and the code it names and reports what already exists that solves part of it or resembles it, and whether to extend it. Read-only. |
-| `agent-sources/fap-fresh-reader/AGENT.md` | Reads the proposal and nothing else, as the reader who wasn't in the conversation: paraphrases it, then reports what it can't follow, what is assumed, and the obvious alternative it doesn't weigh. Read-only. |
-| `agent-sources/fap-impact-analyst/AGENT.md` | Reads the proposal and the code it names and reports what the change would affect that the proposal doesn't say (stored data, flows, contracts) and the assumptions nothing has run yet, for the tracers. Read-only. |
-| `skills/fap-explore/SKILL.md` | The stance of thinking before building. Ends in `proposal.md`, which the three challenge agents read with a fresh context, the user reviews, and fap-slice plans from. Reads Belay's two reference files without asking (`allowed-tools`). |
-| `skills/fap-slice/SKILL.md` | The slicer. Plans from a proposal or completes a goal, cuts the work into slices with their tracer in `plan.md`, checks the cut against the slicing rules, and stops at your OK. Builds nothing. Reads Belay's two reference files without asking (`allowed-tools`). |
+| `agent-sources/fap-reviewer/AGENT.md` | Reviews a slice against its plan, or the whole diff at the end for simplification and for where it departs from the plan. When the project has a code-metrics command, groups its flagged functions as split, test first (with the rule named), or leave. Never edits. |
+| `agent-sources/fap-reuse-finder/AGENT.md` | Reads the idea in `plan.md` and the code it names and reports what already exists that solves part of it or resembles it, and whether to extend it. Read-only. |
+| `agent-sources/fap-fresh-reader/AGENT.md` | Reads the idea in `plan.md` and nothing else, as the reader who wasn't in the conversation: paraphrases it, then reports what it can't follow, what is assumed, and the obvious alternative it doesn't weigh. Read-only. |
+| `agent-sources/fap-impact-analyst/AGENT.md` | Reads the idea in `plan.md` and the code it names and reports what the change would affect that the plan doesn't say (stored data, flows, contracts) and the assumptions nothing has run yet, for the tracers. Read-only. |
+| `skills/fap-explore/SKILL.md` | The stance of thinking before building. Ends in `plan.md`, written down to its open questions, which the three challenge agents read with a fresh context, the user reviews, and fap-slice plans from. Reads Belay's two reference files without asking (`allowed-tools`). |
+| `skills/fap-slice/SKILL.md` | The slicer. Adds specs and slices, with their tracer, to the `plan.md` fap-explore left, or writes the whole file from a goal, checks the cut against the slicing rules, and stops at your OK. Builds nothing. Reads Belay's two reference files without asking (`allowed-tools`). |
 | `skills/fap-build/SKILL.md` | The orchestrator. Runs implementer, verifier, and reviewer on the next pending slice, stops for your review, then commits and closes it. At that close it suggests the instruction file for decisions that would hold outside the plan. Reads Belay's two reference files without asking (`allowed-tools`). |
 | `skills/fap-slice/references/slicing.md` | What a slice is, when the first one is a tracer, and which check each task carries. |
-| `skills/fap-build/references/templates.md` | The templates for `proposal.md`, `plan.md`, `log.md`, and `verification.md`. |
+| `skills/fap-build/references/templates.md` | The templates for `plan.md`, `design/notes.md`, `log.md`, and `verification.md`. |
 
 The three skills' `allowed-tools` header lets them read `slicing.md` and `templates.md` without asking. It matches each file by the ending of its path (`skills/fap-slice/references/slicing.md`, `skills/fap-build/references/templates.md`) wherever that path is, so it holds under the plugin and under the scripts; any other file outside the project still asks. Antigravity reads the two files from its copy without asking, and the header does no harm there.
 
@@ -124,11 +124,10 @@ The three skills' `allowed-tools` header lets them read `slicing.md` and `templa
 | Path | Contents |
 | --- | --- |
 | `AGENTS.md` | Build and test commands, an optional code-metrics command (how to read its output, what counts as flagged, how complex a function may be before it is split, and, optionally, what a flagged function gets) such as dreck or any tool whose output names each function with what it measured, an optional duplication command (doppel), conventions, links to project docs. The agents receive it in their context; naming the tool only here is what keeps the agents project-neutral. |
-| `.fap/<slug>/proposal.md` | What is proposed and why, written by fap-explore for a person to read before anything is built: problem (what exists today and for whom), outcome, approach, decisions with the options that lost, out of scope, risks (an assumption nothing has run yet marked `tracer candidate`), open questions, and a Status line (draft, challenged, approved). The challenge agents read it, fap-slice plans from it, and the plan review contrasts the code with it. |
-| `.fap/<slug>/plan.md` | The whole plan: goal (problem and outcome, or a pointer at the proposal with its outcome), done-when items, decisions, out of scope, paths to read first, environment (devices, accounts, backend, and the models bullet: the model the implementer, the verifier, and the reviewer each run on, asked by fap-build on the plan's first slice; a role the bullet doesn't name runs on the CLI's default); then one section per slice, in build order, with the header bullets a person reads (tracer, you will see) and one-line tasks with a `Check` sub-bullet. Decisions taken during the build are appended here, so briefs never depend on a conversation. |
+| `.fap/<slug>/plan.md` | The whole plan, in one file written in two sittings. fap-explore writes, for a person to read before anything is built: a Status line (draft, challenged, approved), problem (what exists today and for whom), outcome, approach, decisions with the options that lost, out of scope, risks (an assumption nothing has run yet marked `tracer candidate`), and open questions. The challenge agents read it at that point. fap-slice then adds, or writes with the rest when it starts from a goal: specs (the behaviors the work must end with, numbered from `S1`), paths to read first, environment (devices, accounts, backend, and the models bullet: the model the implementer, the verifier, and the reviewer each run on, asked by fap-build on the plan's first slice; a role the bullet doesn't name runs on the CLI's default), and slices: one section each, in build order, with the header bullets a person reads (tracer, you will see) and one-line tasks that name the specs they serve, each with a `Check` sub-bullet. A file with no slices is an idea waiting to be planned. Decisions taken during the build are appended here, so briefs never depend on a conversation, and the plan review contrasts the code with it. |
 | `.fap/<slug>/design/` | The agreed look for a plan that changes what the person sees: a picture per screen or state, its source file beside it when it came from a tool or a page, and `notes.md`, which says where the design lives, when it was approved, the values the screens share, and per picture what it shows, how it behaves, and what in it is sample data. Saved by fap-explore when the look is approved there, or by fap-slice; replaced by fap-build when the user redesigns a screen in the tool at a review and approves the new export. The plan lists `notes.md` and the pictures under Read first, and the checks of the screen tasks name the pictures; the agents only read it. |
 | `.fap/<slug>/log.md` | Per slice: a `State` line a later session resumes from, a `Run:` line naming the CLI, the session's model, and per agent started the model it was started on (`default` or the bullet's name, as asked for) with its tool calls, tokens, and duration, implementer summary, verifier verdict, reviewer findings, commit, follow-ups. |
-| `.fap/<slug>/verification.md` | Record of every check, and the final check of each Done when item, written by the verifier. |
+| `.fap/<slug>/verification.md` | Record of every check, and the final check of each spec, written by the verifier. |
 | `.fap/<slug>/verification/` | Captures the verifier saves as evidence, when a check needs them; `verification.md` points to them. |
 | `.fap/<slug>/snapshots/` | The orchestrator's snapshots, self-ignored by git: `.before` and `.after*` of the working tree, and `.files`, the slice's exact file list that every brief and the commit read; and the export of a look the user redesigned in the tool, shown before it replaces `design/`. Deleted with the plan. |
 
@@ -146,7 +145,7 @@ flowchart LR
   UR -- "approved" --> C["commit by the orchestrator"]
   C --> T["tick tasks, close the log"]
   T -- "next slice: run again" --> S
-  T -- "last slice" --> PR["reviewer's plan review<br/>over the whole diff and its metrics;<br/>verifier checks every Done when item"]
+  T -- "last slice" --> PR["reviewer's plan review<br/>over the whole diff and its metrics;<br/>verifier checks every spec"]
 ```
 
 ## Extending it
