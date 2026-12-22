@@ -11,7 +11,13 @@ This session coordinates; the agents do the work. `fap-implementer` writes code,
 `fap-verifier` checks it, `fap-reviewer` reads it; this session commits it. The plan lives
 in the repository at `.fap/<slug>/plan.md`, written with `fap-slice`. Agents don't edit the
 plan files, and this session doesn't edit product code. Start each agent by the name this
-session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin.
+session's agent list shows: the bare name, or `belay:<name>` under the Claude Code plugin;
+and on the model the plan's Environment gives its role, when it gives one. An agent that
+can't start on that model isn't started on another: say the model can't be used here,
+ask which to use, and rewrite Environment's models bullet with the answer. When the user
+asks to change a role's model, rewrite the bullet; the next agent started uses it. Give
+each agent started its part of the log entry's `Run:` line when it first reports, and
+update it to the agent's totals each time it reports again.
 
 Each run builds one slice, the next pending one, and stops at the user's review before
 closing it. The user runs this skill again for the next slice.
@@ -102,6 +108,16 @@ entry with `State: implementing` and resume at step 5.
   account to use and whether captures showing real account data may be saved in the
   repository. Write every answer into the Environment section, so the next slice and
   the next session don't ask again.
+- When this session's call to start an agent takes a model and Environment has no
+  bullet giving each role's model, ask in that same question whether every agent stays
+  on the CLI's default; if not, ask for the implementer, the verifier and the reviewer
+  each, naming in the question's text the default and every value the call accepts, as
+  the CLI lists them. Write the answer as one Environment bullet, the default included,
+  naming each role's model, that the user chose it, and the date.
+- When the bullet gives a model the call doesn't accept, say it can't be used here, ask
+  in that same question which to use, and rewrite the bullet with the answer. When the
+  call takes no model, ask nothing about models; if the plan has a models bullet, say it
+  can't be applied in this CLI and that every agent runs on the default.
 
 The implementer and the verifier read these from the plan.
 
@@ -158,10 +174,10 @@ go to the log without asking the user; the plan review in step 11 reconsiders th
 the whole diff. Follow-ups go to the log's Follow-ups section, never into the plan.
 
 An open question from any agent that says the plan is missing a piece of this change (a
-file the instruction files say changes with the code, a behavior the goal names that no
-task covers) is not a follow-up: show it to the user now and offer to add the task to
-the plan, in this slice before it closes or as a later slice. Questions about code
-outside the change go to Follow-ups.
+file the instruction files say changes with the code, a behavior the plan's Outcome names
+that no task covers) is not a follow-up: show it to the user now and offer to add the
+task to the plan, in this slice before it closes or as a later slice. Questions about
+code outside the change go to Follow-ups.
 
 Every task passes and there is no blocking finding: go to step 8. Otherwise go to
 step 7.
@@ -285,25 +301,25 @@ After the last slice, start at the same time:
 
 - one `fap-reviewer` agent with
   - the path of `plan.md`,
-  - the plan's goal,
+  - the plan's Outcome,
   - the union of every slice's `.files` list,
   - the advisory findings still marked `open` in the log,
   - and, when the instruction files name a code-metrics command, its output over that
     union (run it once here, on the file list),
 
-  for the plan review: simplification and reuse, and, when the plan's Goal points at a
-  proposal, its path too, for the contrast with what was proposed.
+  for the plan review: simplification and reuse, and the contrast with the plan's own
+  Outcome, Out of scope, Risks and Decisions.
 
   First check that union against `git diff --name-only <first slice's commit>^..HEAD`
   plus the current working-tree changes, and tell the user about any file in one and
   not the other;
 - one `fap-verifier` agent with the paths of `plan.md` and `verification.md`, and the
-  instruction to check every Done when item live against the product and append to
-  `verification.md` a section headed `Done when (<date>)` with one line per item:
+  instruction to check every spec live against the product and append to
+  `verification.md` a section headed `Specs (<date>)` with one line per spec:
   `proven` with the evidence, or `not proven` with what it observed instead.
 
-Show the user the reviewer's findings and any Done when item that is not proven, once.
-A not-proven item is a gap in the plan, not in the code: ask whether to accept it as
+Show the user the reviewer's findings and any spec that is not proven, once.
+A not-proven spec is a gap in the plan, not in the code: ask whether to accept it as
 is (append `Accepted without proof by the user.` to that line) or to add the missing
 task to the plan with `fap-slice` and build it as one more slice.
 
@@ -317,7 +333,7 @@ the plan's `snapshots/` directory.
 Show:
 
 - The tasks completed, by number, and `N/M tasks complete`
-- Each Done when item with proven, accepted, or not proven
+- Each spec with proven, accepted, or not proven
 - The functions the plan left flagged by the code-metrics command, grouped as the plan
   reviewer judged them, and the map as printed when the command prints one
 - Anything not verified and any open questions
@@ -336,7 +352,8 @@ Show:
 - Don't write or fix product code in this session. Send fixes back to the implementer.
 - The commit in step 9 is the one git write this session makes.
 - Edit `plan.md` only
-  - to write Environment answers in step 3,
+  - to write Environment answers in step 3, and rewrite the models bullet when the
+    user changes a model or one can't be used,
   - to record decisions in steps 4, 8, and 10, and to remove those a redesign includes
     in step 8,
   - or when an answer changes the design,

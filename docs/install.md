@@ -1,10 +1,21 @@
 # Installing Belay
 
 The [README](../README.md#install) has the plugin and the one-line install. This page
-has the rest: why to pick one of them for Claude Code, updating the plugin, switching to
-it from the scripts, and adding Codex next to it; then, for the scripts, where the clone
-goes, how an update finds it and when it stops, installing part of it, what `build.sh`
-writes into your home folders, uninstalling, and Codex; and last, Antigravity's plugin.
+has the rest: what to finish before an update, why to pick one of them for Claude Code,
+updating the plugin, switching to it from the scripts, and adding Codex next to it;
+then, for the scripts, where the clone goes, how an update finds it and when it stops,
+installing part of it, what `build.sh` writes into your home folders, uninstalling, and
+Codex; then Antigravity's plugin; and last, which model each agent runs on.
+
+## Before you update
+
+Before an update, finish every plan started with the version you have, including one
+written and not yet built, whichever way you installed Belay. An older plan has two
+files in `.fap/<slug>/`, `proposal.md` and `plan.md`, or `plan.md` alone when it was
+written from a goal. The new skills and agents read `plan.md` alone and look in it for
+numbered specs, which an older plan doesn't have. An idea explored but not yet planned
+has only `proposal.md`: after the update, plan it as a goal, pointing `fap-slice` at
+that file to read.
 
 ## The plugin
 
@@ -18,9 +29,10 @@ updating one install can leave the other's copy in use.
 [Switching to the plugin](#switching-to-the-plugin) removes the script install from
 Claude Code in one step.
 
-To update the plugin, run `/plugin` in a session and update Belay there, or, in a shell,
-refresh the marketplace, then the plugin; either way, restart running sessions
-afterwards. `/plugin` also removes it.
+To update the plugin, first [finish your open plans](#before-you-update). Then run
+`/plugin` in a session and update Belay there, or, in a shell, refresh the marketplace,
+then the plugin; either way, restart running sessions afterwards. `/plugin` also removes
+it.
 
 ```bash
 claude plugin marketplace update belay
@@ -36,8 +48,9 @@ plugin update replaces.
 
 ### Switching to the plugin
 
-To move Claude Code from the scripts to the plugin, remove the script install from
-Claude Code in the clone, then install the plugin and restart running sessions:
+To move Claude Code from the scripts to the plugin, first
+[finish your open plans](#before-you-update). Then remove the script install from Claude
+Code in the clone, install the plugin and restart running sessions:
 
 ```bash
 cd ~/.belay                        # or wherever your clone is
@@ -82,12 +95,13 @@ exits 0 and prints "up to date" when the install matches your choice.
 
 ### Updating
 
-Run the same command again to update. It finds your clone through `BELAY_HOME`, else the
-skill links in your home folders, else `~/.belay`, says which, and fast-forwards it from
-its origin. It then lists every file the update would change for the choice saved in
-`install.conf` and writes them when you press enter; with no terminal it writes them
-without asking. With no saved choice it opens the picker instead, or, with no terminal,
-reinstalls everything only when something is already installed from that clone.
+First [finish your open plans](#before-you-update), then run the same command again to
+update. It finds your clone through `BELAY_HOME`, else the skill links in your home
+folders, else `~/.belay`, says which, and fast-forwards it from its origin. It then
+lists every file the update would change for the choice saved in `install.conf` and
+writes them when you press enter; with no terminal it writes them without asking. With
+no saved choice it opens the picker instead, or, with no terminal, reinstalls everything
+only when something is already installed from that clone.
 
 The update stops before it installs anything when the clone has changes you haven't
 committed (files git doesn't track don't count), commits its origin lacks, a branch that
@@ -271,17 +285,19 @@ that one remain; the uninstall warns when either applies.
 
 Codex is supported through the scripts. `build.sh` writes each agent as
 `~/.codex/agents/<name>.toml` and links each chosen skill into `~/.codex/skills/`. The
-agents name no model, so each inherits the session's model and, in Codex, its reasoning
-effort. To install into Codex alone, run `./build.sh --codex --skills flow` (see
-[Installing part of it](#installing-part-of-it), and
+agents name no model, so each runs on Codex's default and inherits the session's
+reasoning effort. To install into Codex alone, run `./build.sh --codex --skills flow`
+(see [Installing part of it](#installing-part-of-it), and
 [Codex next to the plugin](#codex-next-to-the-plugin) when Claude Code has the plugin).
 Run the skills the way Codex runs skills.
 
-One step hasn't been tried in Codex yet: sending a fix round or an adjustment to the
-agent that already did the work, so it keeps its context. fap-build does this with the
-implementer, the verifier, and the reviewer; Claude Code does it with SendMessage. Where
-the CLI can't address an agent that is already running, the skills start a new agent of
-that role instead and give it the slice's log entry and its list of changed files.
+Two steps haven't been tried in Codex yet. One is choosing a model per agent (see
+[Which model an agent runs on](#which-model-an-agent-runs-on)). The other is sending a
+fix round or an adjustment to the agent that already did the work, so it keeps its
+context. fap-build does this with the implementer, the verifier, and the reviewer;
+Claude Code does it with SendMessage. Where the CLI can't address an agent that is
+already running, the skills start a new agent of that role instead and give it the
+slice's log entry and its list of changed files.
 
 ## Antigravity
 
@@ -299,13 +315,15 @@ agy plugin list   # "belay (enabled)", source antigravity, "3 skills, 6 agents"
 Antigravity copies the folder into `~/.gemini/config/plugins/belay/` and loads it from
 there. The names carry no `belay:` prefix: the skills are `/fap-explore`, `/fap-slice`
 and `/fap-build`, and a session starts an agent by its bare name. The agents name no
-model, so each inherits the session's model. As in Claude Code, a fix round or an
-adjustment reaches the agent that already did the work, with its context.
+model, so each runs on Antigravity's default; choosing one per agent hasn't been tried
+(see [Which model an agent runs on](#which-model-an-agent-runs-on)). As in Claude Code, a
+fix round or an adjustment reaches the agent that already did the work, with its
+context.
 
-There is no update command and the plugin has no version number. Update the clone, with
-the one-line command when the scripts installed from it and with `git pull` otherwise,
-then install again: the new copy replaces the old one whole, so new files come in and
-removed ones go.
+There is no update command and the plugin has no version number. First [finish your open
+plans](#before-you-update). Then update the clone, with the one-line command when the
+scripts installed from it and with `git pull` otherwise, then install again: the new
+copy replaces the old one whole, so new files come in and removed ones go.
 
 ```bash
 git -C ~/.belay pull
@@ -359,3 +377,34 @@ What works differently, or hasn't been tried:
   the URL; install from a clone.
 - **Device flows through MCP servers** haven't been tried: the agents made for
   Antigravity carry no MCP servers of their own.
+
+## Which model an agent runs on
+
+No agent or skill names a model. An agent runs on the CLI's default, normally the
+session's model, unless the plan's Environment has a models bullet that gives its role
+another. On a plan's first slice, when that bullet is missing, `fap-build` asks once
+whether every agent stays on the default and, if not, which model the implementer, the
+verifier, and the reviewer each run on, naming the values the CLI's agent call accepts
+as the CLI lists them. It writes the answer in the bullet, the default included, and
+later slices ask nothing. Ask during a plan to change a role's model and it rewrites the
+bullet; when a recorded model can't be used, it stops and asks which to use. Each
+slice's `Run:` line in the log names the model every agent was started on, as asked for,
+not the version it resolved to.
+
+Claude Code has two environment variables for subagents' models:
+
+- `CLAUDE_CODE_SUBAGENT_MODEL` alone sets the default an agent runs on when nothing
+  else names one, so it is what "the CLI's default" means. Claude Code's documentation
+  says a model passed in the agent call, as a models bullet makes fap-build do, wins
+  over it; that hasn't been tried.
+- With `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` as well, every agent runs on that model
+  whatever the plan says. Tried with Claude Code 2.1.346, with both set to force `opus`:
+  a session on `sonnet` started an agent with `haiku` in its call, and the agent ran on
+  Opus. Nothing told the session, which reported it had asked for `haiku`, so the log's
+  `Run:` line names a model that didn't run. Leave force off for a plan with a models
+  bullet.
+
+Choosing a model per agent hasn't been tried in Codex or Antigravity. `fap-build` asks
+only where its call to start an agent takes a model. Where the call takes none, it asks
+nothing and every agent runs on the default; when the plan has a models bullet, it says
+the bullet can't be applied there.
