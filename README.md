@@ -208,7 +208,7 @@ the commit itself.
 | `fap-impact-analyst` | Reads the idea in `plan.md` and the code it touches, and reports what the change would affect that the plan doesn't say: stored data, existing flows, contracts, and the assumptions nothing has run yet, which become tracers. Read-only. |
 | `fap-implementer` | Implements one slice and runs every check its tasks name. Reports status per task, files changed, checks run, and open questions. |
 | `fap-verifier` | With a fresh context, reruns every check of a slice and returns pass or fail with evidence, and defects with a reproduction. Writes only the plan's `verification.md`. |
-| `fap-reviewer` | Reads a slice's diff against its plan, or a whole plan's diff for simplification, reuse, and where it departs from the plan, and groups what the code metrics flag as split, test first, or leave. Read-only. |
+| `fap-reviewer` | Reads a slice's diff against its plan and whether its tests can fail, or a whole plan's diff for simplification, reuse, and where it departs from the plan, and groups what the code metrics flag as split, test first, or leave. Read-only. |
 
 No agent or skill names a model. An agent runs on the CLI's default, normally the
 session's model, unless the plan's Environment gives its role another: on a plan's first
