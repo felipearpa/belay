@@ -72,7 +72,7 @@ what the project has beats building anew, and that needs the current state writt
 Approach gives the shape of the solution in product and architecture terms, with no
 tasks and no file lists; those are the Slices'. fap-explore sets Status to `draft` when
 it writes the file and to `challenged` after the challenge round; fap-slice sets it to
-`approved` when it plans from the file.
+`approved` when it plans from the file or writes the whole file from a goal.
 
 Each decision names the option it was chosen over and why that option lost, so the
 challenge agents and a later session don't propose it again. Decisions taken while
