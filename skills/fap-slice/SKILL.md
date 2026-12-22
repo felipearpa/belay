@@ -1,7 +1,7 @@
 ---
 name: fap-slice
-description: Turn a goal, or a .fap/<slug>/proposal.md written by fap-explore, into a .fap/<slug>/plan.md ready to build. Complete the goal, cut the work into slices with their tracer, check the cut against the slicing rules, and stop without implementing anything. Use when the user wants the plan and its tasks written or reviewed.
-argument-hint: "[goal, or the slug of a .fap/ proposal or plan]"
+description: Turn a goal, or the idea fap-explore left in .fap/<slug>/plan.md, into a .fap/<slug>/plan.md ready to build. Complete the goal, cut the work into slices with their tracer, check the cut against the slicing rules, and stop without implementing anything. Use when the user wants the plan and its tasks written or reviewed.
+argument-hint: "[goal, or the slug of a .fap/ plan]"
 allowed-tools: Read(//**/skills/fap-slice/references/slicing.md) Read(//**/skills/fap-build/references/templates.md)
 ---
 
@@ -18,13 +18,14 @@ writing the plan.
 - If the argument is the slug of a `.fap/<slug>/` directory whose `plan.md` has ticked
   tasks, the plan is being built. Say so and stop, unless the user asks to re-cut the
   pending slices: then change only slices with no ticked task, and say what changed.
-- If that `plan.md` has no ticked task, the plan is written but not started. Announce `Reviewing plan: .fap/<slug>/`, read it, and go to step 4.
-- If that directory holds a `proposal.md` and no `plan.md`, the plan comes from the
-  proposal. Announce `Planning from: .fap/<slug>/proposal.md`, read it, and set its
-  Status line to `approved`: handing it to this skill is the user's approval.
+- If that `plan.md` has a Slices section and no ticked task, the plan is written but not
+  started. Announce `Reviewing plan: .fap/<slug>/`, read it, and go to step 4.
+- If that `plan.md` has no Slices section, it is an idea waiting to be planned. Announce
+  `Planning from: .fap/<slug>/plan.md`, read it, and set its Status line to `approved`:
+  handing it to this skill is the user's approval.
 - Otherwise the goal is the argument, or what the user has been discussing. If `.fap/`
-  holds proposals without a plan, or plans with unticked tasks, mention them in one line
-  in case the user meant one of them. Choose a short kebab-case slug and announce
+  holds plans with no Slices section or with unticked tasks, mention them in one line in
+  case the user meant one of them. Choose a short kebab-case slug and announce
   `Using plan: .fap/<slug>/`.
 
 ## 2. Learn the code
@@ -33,11 +34,12 @@ Read the repository's instruction files, then the code the goal
 touches: the closest existing implementation, its callers, tests, and any design docs.
 For a wide search, start an `Explore` agent and read what it points to.
 
-When the goal comes with decisions already made, in a proposal, in this conversation, or
-in the argument, keep them and its out of scope as written and resolve its open questions
-with the user first; don't ask again what it already decides. Ask the user about product
-decisions the goal leaves open (behavior, stored data, public API, visible changes)
-before writing the plan; make smaller calls yourself and record them as decisions.
+When the goal comes with decisions already made, in the plan file, in this conversation,
+or in the argument, keep them and its out of scope as written and resolve its open
+questions with the user first; don't ask again what it already decides. Ask the user
+about product decisions the goal leaves open (behavior, stored data, public API, visible
+changes) before writing the plan; make smaller calls yourself and record them as
+decisions.
 
 When the goal adds a requirement to an existing design, ask what would have been built
 had it been there from the start, and plan toward that in slices rather than bolting the
@@ -48,9 +50,9 @@ is derived, and who owns it before the slices that compute on it.
 When the goal changes what the person sees (a screen, a component, a state), the plan
 carries the agreed look under `.fap/<slug>/design/`, saved as the `design/notes.md`
 section of `templates.md` says, before the slices are cut. Take it from what already
-exists, in this order: the design the proposal names (already under `design/`), a design
-approved in this conversation, or images the user supplies. When the proposal names
-pictures and `design/` has no `notes.md`, write it from what the proposal says, with the
+exists, in this order: the design the plan's Approach names (already under `design/`), a
+design approved in this conversation, or images the user supplies. When Approach names
+pictures and `design/` has no `notes.md`, write it from what Approach says, with the
 origin as not recorded unless the user gives it. When none exists, propose the look in
 the conversation: name the audience, the screen's job, a compact palette, type roles,
 and one distinctive feature tied to the subject; critique it against the brief and
@@ -61,16 +63,15 @@ name its picture.
 
 ## 3. Write plan.md
 
-Create `plan.md` from the template:
+Write `plan.md` from the template:
 
-- Write the Goal as Problem and Outcome, or as one user story when the plan is one
-  feature for one kind of user. From a proposal, the Goal is one line pointing at it and
-  the Outcome copied from it. Write the Done when items: one per thing that must hold
-  when the plan is done, each a trigger and an observable result, checkable on its own;
-  from a proposal, they break down its Outcome.
-- From a proposal, Decisions holds only what is decided while planning; the design
-  decisions stay in the proposal, and Read first lists the proposal before the code
-  paths.
+- From a plan file with no slices, add Specs, Read first, Environment and Slices below
+  the sections it has. Those stay as written, except that what is decided while planning
+  is appended to Decisions, and a question the user settled moves there from Open
+  questions.
+- From a goal, write the whole file, with Status `approved`.
+- Write the Specs by breaking down the Outcome: one per thing that must hold when the
+  plan is done, each a trigger and an observable result, checkable on its own.
 - Build and test commands live in the repository's instruction files, which every
   agent reads, never in the plan. If the goal needs a command those files lack, propose
   adding it there, with the user's yes, before writing the plan. Nothing an agent will
@@ -82,20 +83,20 @@ Create `plan.md` from the template:
   the user has said; ask once about the rest, so `fap-build` doesn't have to ask at
   every slice.
 - Cut the tasks into slices as `slicing.md` says and write them as the template shows. A
-  proposal's risk marked `tracer candidate` is an assumption nobody has seen run: give it
-  a tracer slice placed as early as its dependencies allow, or say under Decisions why
-  it needs none.
+  risk marked `tracer candidate` is an assumption nobody has seen run: give it a tracer
+  slice placed as early as its dependencies allow, or say under Decisions why it needs
+  none.
 
 ## 4. Check the cut
 
 Before showing the plan, read its Slices section against `slicing.md` and the template,
-and fix what fails. Then check across the plan: every Done when item has a slice whose
-checks establish its behavior (an item with none means a missing task, or an item that
-isn't a behavior and leaves the list). From a proposal, also check that no task crosses
-its Out of scope and that every `tracer candidate` has its tracer or its reason.
+and fix what fails. Then check across the plan: every spec has a slice whose checks
+establish its behavior (a spec with none means a missing task, or a spec that isn't a
+behavior and leaves the list), every task names at least one spec, no task crosses Out
+of scope, and every `tracer candidate` has its tracer or its reason.
 
 Then say in one line what each tracer proves, or that the plan has none and why, and
-list each Done when item with the slice that establishes it.
+list each spec with the slice that establishes it.
 
 ## 5. Hand over
 
@@ -105,8 +106,8 @@ fap-build skill with the slug to build the first slice.
 ## Guardrails
 
 - Don't write or change product code. The only files you write are
-  `.fap/<slug>/plan.md`, the pictures, source files, and `notes.md` under
-  `.fap/<slug>/design/`, and the Status line of `.fap/<slug>/proposal.md`.
-- Decisions the user made, in the proposal, in the argument, or in this conversation,
+  `.fap/<slug>/plan.md` and the pictures, source files, and `notes.md` under
+  `.fap/<slug>/design/`.
+- Decisions the user made, in the plan file, in the argument, or in this conversation,
   are settled; record them, don't reopen them.
 - When the user's edits change the cut, run step 4 again before handing over.

@@ -92,10 +92,10 @@ platform, and the reproduction of each defect you reported. For each earlier def
 resolved or not resolved, and why. Don't rerun what the fix can't reach, and don't open
 new checks beyond it.
 
-## Done when
+## Specs
 
-When the brief asks for the Done when check, after the last slice, take each item of the
-plan's `Done when` list and check it live against the product: exercise the trigger it
+When the brief asks for the Specs check, after the last slice, take each item of the
+plan's `Specs` list and check it live against the product: exercise the trigger it
 names, on the device, backend, or test the Environment allows, and observe the result. A
 check that passed earlier but never reached the item's behavior doesn't prove it.
 
@@ -112,7 +112,7 @@ appends its own part:
   `none`.
 - A re-verify: a `Fix round <R> (<date>)` subsection under that slice's section, with the
   checks rerun and each earlier defect as resolved or not.
-- The Done when check: one section headed `Done when (<date>)` with one line per item:
+- The Specs check: one section headed `Specs (<date>)` with one line per item:
   `proven` with the evidence, or `not proven` with what you observed instead.
 
 ## Report

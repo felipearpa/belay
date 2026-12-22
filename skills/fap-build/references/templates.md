@@ -3,10 +3,12 @@
 Write every plan file from these. Keep the headings; drop a section only when it would
 be empty.
 
-## proposal.md
+## plan.md
 
-Written by fap-explore, read by the user, the challenge agents, and fap-slice. It says
-what is proposed and why; `plan.md` says how it is built.
+Written in two sittings. fap-explore writes the Status line and Problem to Open
+questions, which the user and the challenge agents read; fap-slice adds Specs to Slices
+below them, or writes the whole file when it starts from a goal. A file with no Slices
+section is an idea waiting to be planned.
 
 ```markdown
 # <Title>
@@ -17,7 +19,7 @@ Status: <draft | challenged | approved> · <date of the last change>
 <What is wrong or missing today, for whom, how it is handled now, and why that doesn't serve.>
 
 ## Outcome
-<What is true when this is done, in product terms. The Done when items of plan.md break it down.>
+<What is true when this is done, in product terms. The specs break it down.>
 
 ## Approach
 <The shape of the solution: which parts of the product it touches, how data flows, what is stored and what is derived. A Mermaid diagram when it crosses layers. The agreed look, when there is one: one line per picture under `design/` with what it shows, and `design/notes.md` for the rest.>
@@ -33,35 +35,10 @@ Status: <draft | challenged | approved> · <date of the last change>
 
 ## Open questions
 - <What only the user can settle, with the options.>
-```
 
-Problem names what exists today, not only what is missing: a proposal is where extending
-what the project has beats building anew, and that needs the current state written down.
-Approach gives the shape of the solution in product and architecture terms, with no
-tasks and no file lists; those are the plan's. Each decision keeps the option it was
-chosen over and why, so the challenge agents and a later session don't propose it again.
-fap-explore sets Status to `draft` when it writes the file and to `challenged` after the
-challenge round; fap-slice sets it to `approved` when it plans from the proposal.
-
-## plan.md
-
-```markdown
-# <Title>
-
-## Goal
-Problem: <What is wrong or missing today, and for whom.>
-
-Outcome: <What is true when the plan is done, in product terms.>
-
-## Done when
-- When <trigger>, <observable result>.
-- Given <precondition>, when <trigger>, <observable result>.
-
-## Decisions
-- <Decision>. Instead of <option>: <why it lost>.
-
-## Out of scope
-- <What the agents must leave alone.>
+## Specs
+- S1: When <trigger>, <observable result>.
+- S2: Given <precondition>, when <trigger>, <observable result>.
 
 ## Read first
 - <path the agents should read before the code the tasks name>
@@ -79,34 +56,34 @@ Outcome: <What is true when the plan is done, in product terms.>
 - Tracer: <the assumption this slice runs for the first time, in one sentence>
 - You will see: <the observable result in product terms, no paths: a screen, a response, a file>
 
-- [ ] 1.1 <One sentence: what changes and where, in plain words, at most one backticked name>
+- [ ] 1.1 (S1) <One sentence: what changes and where, in plain words, at most one backticked name>
   - Check: <the build, flow, or test that proves the task>
 - [ ] 1.2 …
 
 ### 2. <Title>
 - You will see: …
 
-- [ ] 2.1 …
+- [ ] 2.1 (S2) …
   - Check: …
 ```
 
-Goal is two short paragraphs. Problem says what happens today and who it affects;
-Outcome says what is true afterwards, in product terms, and is what the Done when items
-break down. When the plan is one feature for one kind of user, a single user story
-("As a …, I want …, so that …") may replace the two paragraphs. When the plan comes from a proposal, Goal is instead one
-line pointing at `.fap/<slug>/proposal.md` and the Outcome copied from it; the proposal
-holds the problem and the design decisions.
+Problem names what exists today, not only what is missing: a plan is where extending
+what the project has beats building anew, and that needs the current state written down.
+Approach gives the shape of the solution in product and architecture terms, with no
+tasks and no file lists; those are the Slices'. fap-explore sets Status to `draft` when
+it writes the file and to `challenged` after the challenge round; fap-slice sets it to
+`approved` when it plans from the file or writes the whole file from a goal.
 
-The Done when items are the plan's acceptance criteria: each is one observable behavior,
-written as a trigger and a result, with a `Given` only when a precondition matters. The
-verifier checks every one of them against the product after the last slice.
+Each decision names the option it was chosen over and why that option lost, so the
+challenge agents and a later session don't propose it again. Decisions taken while
+planning or building are appended here.
 
-Each decision names the option it was chosen over and why that option lost, so a later
-session doesn't propose it again. Decisions taken during the build are appended here. When the plan comes from a proposal,
-this section holds only what was decided after it, while planning or building; the
-design decisions stay in the proposal.
+The specs are the plan's acceptance criteria: each is one observable behavior, written
+as a trigger and a result, with a `Given` only when a precondition matters. They are
+numbered from `S1`, and a number is never reused or changed once written. The verifier
+checks every one of them against the product after the last slice.
 
-Read first holds paths only, the proposal first when the plan comes from one. Build and test commands, conventions, and constraints live
+Read first holds paths only. Build and test commands, conventions, and constraints live
 in the repository's instruction files, which every agent reads. Nothing an agent will
 need may exist only in a conversation or a memory. Answers the user gives during the
 build are appended under Environment or Decisions.
@@ -114,23 +91,23 @@ build are appended under Environment or Decisions.
 When the plan changes what the person sees (a screen, a component, a state), the agreed
 look lives under `.fap/<slug>/design/`, as the `design/notes.md` section below
 describes. `design/notes.md` and then each picture are listed under Read first before
-the code paths, after the proposal when there is one. One Decisions bullet points to
-them: "The agreed look is under `.fap/<slug>/design/`, described in
-`design/notes.md`. Where the pictures or the notes and the prose differ, the prose in
-this file wins." The check of each task that builds a screen names its picture ("on the
-device, the checkout step matches `2-checkout.png`"), so the verifier compares its
-capture against it.
+the code paths. One Decisions bullet points to them: "The agreed look is under
+`.fap/<slug>/design/`, described in `design/notes.md`. Where the pictures or the notes
+and the prose differ, the prose in this file wins." The check of each task that builds a
+screen names its picture ("on the device, the checkout step matches `2-checkout.png`"),
+so the verifier compares its capture against it.
 
 Slices: each is one `###` section, numbered in build order. The header bullets are for
 the person reading the plan, in product terms (no paths, no identifiers): `Tracer`, on
 tracer slices only, names the assumption to look at hardest when reviewing; `You will
 see` describes the result as the user will observe it.
 
-Tasks: the task line is one sentence under about fifteen words saying what changes and
-where in plain words, with at most one backticked name. A task that adds a test says in
-that sentence which rule, bug, contract, or state transition the test protects. Its one
-sub-bullet, `Check`, names the build, flow, or test that proves the task. A slice is
-closed when all its tasks are ticked.
+Tasks: the task line names the specs it serves, as `(S1)` or `(S1, S3)`, then says in
+one sentence under about fifteen words what changes and where in plain words, with at
+most one backticked name. A task that adds a test says in that sentence which rule, bug,
+contract, or state transition the test protects. Its one sub-bullet, `Check`, names the
+build, flow, or test that proves the task. A slice is closed when all its tasks are
+ticked.
 
 ## design/notes.md
 
@@ -212,6 +189,6 @@ rerun and each earlier defect as resolved or not. The orchestrator appends
 `Accepted without <check> by the user.` when the user accepts a check that wasn't run.
 
 After the last slice, the plan review's verifier appends a final section headed
-`Done when (<date>)`: one line per Done when item, checked live against the product,
-with `proven` and the evidence, or `not proven` with what it observed instead. An item
-that is not proven is a gap in the plan, reported to the user, not a pass.
+`Specs (<date>)`: one line per spec, checked live against the product, with `proven` and
+the evidence, or `not proven` with what it observed instead. A spec that is not proven
+is a gap in the plan, reported to the user, not a pass.

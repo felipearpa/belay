@@ -1,11 +1,21 @@
 # Installing Belay
 
 The [README](../README.md#install) has the plugin and the one-line install. This page
-has the rest: why to pick one of them for Claude Code, updating the plugin, switching to
-it from the scripts, and adding Codex next to it; then, for the scripts, where the clone
-goes, how an update finds it and when it stops, installing part of it, what `build.sh`
-writes into your home folders, uninstalling, and Codex; then Antigravity's plugin; and
-last, which model each agent runs on.
+has the rest: what to finish before an update, why to pick one of them for Claude Code,
+updating the plugin, switching to it from the scripts, and adding Codex next to it;
+then, for the scripts, where the clone goes, how an update finds it and when it stops,
+installing part of it, what `build.sh` writes into your home folders, uninstalling, and
+Codex; then Antigravity's plugin; and last, which model each agent runs on.
+
+## Before you update
+
+Before an update, finish every plan started with the version you have, including one
+written and not yet built, whichever way you installed Belay. An older plan has two
+files in `.fap/<slug>/`, `proposal.md` and `plan.md`, or `plan.md` alone when it was
+written from a goal. The new skills and agents read `plan.md` alone and look in it for
+numbered specs, which an older plan doesn't have. An idea explored but not yet planned
+has only `proposal.md`: after the update, plan it as a goal, pointing `fap-slice` at
+that file to read.
 
 ## The plugin
 
@@ -19,9 +29,10 @@ updating one install can leave the other's copy in use.
 [Switching to the plugin](#switching-to-the-plugin) removes the script install from
 Claude Code in one step.
 
-To update the plugin, run `/plugin` in a session and update Belay there, or, in a shell,
-refresh the marketplace, then the plugin; either way, restart running sessions
-afterwards. `/plugin` also removes it.
+To update the plugin, first [finish your open plans](#before-you-update). Then run
+`/plugin` in a session and update Belay there, or, in a shell, refresh the marketplace,
+then the plugin; either way, restart running sessions afterwards. `/plugin` also removes
+it.
 
 ```bash
 claude plugin marketplace update belay
@@ -37,8 +48,9 @@ plugin update replaces.
 
 ### Switching to the plugin
 
-To move Claude Code from the scripts to the plugin, remove the script install from
-Claude Code in the clone, then install the plugin and restart running sessions:
+To move Claude Code from the scripts to the plugin, first
+[finish your open plans](#before-you-update). Then remove the script install from Claude
+Code in the clone, install the plugin and restart running sessions:
 
 ```bash
 cd ~/.belay                        # or wherever your clone is
@@ -83,12 +95,13 @@ exits 0 and prints "up to date" when the install matches your choice.
 
 ### Updating
 
-Run the same command again to update. It finds your clone through `BELAY_HOME`, else the
-skill links in your home folders, else `~/.belay`, says which, and fast-forwards it from
-its origin. It then lists every file the update would change for the choice saved in
-`install.conf` and writes them when you press enter; with no terminal it writes them
-without asking. With no saved choice it opens the picker instead, or, with no terminal,
-reinstalls everything only when something is already installed from that clone.
+First [finish your open plans](#before-you-update), then run the same command again to
+update. It finds your clone through `BELAY_HOME`, else the skill links in your home
+folders, else `~/.belay`, says which, and fast-forwards it from its origin. It then
+lists every file the update would change for the choice saved in `install.conf` and
+writes them when you press enter; with no terminal it writes them without asking. With
+no saved choice it opens the picker instead, or, with no terminal, reinstalls everything
+only when something is already installed from that clone.
 
 The update stops before it installs anything when the clone has changes you haven't
 committed (files git doesn't track don't count), commits its origin lacks, a branch that
@@ -307,10 +320,10 @@ model, so each runs on Antigravity's default; choosing one per agent hasn't been
 fix round or an adjustment reaches the agent that already did the work, with its
 context.
 
-There is no update command and the plugin has no version number. Update the clone, with
-the one-line command when the scripts installed from it and with `git pull` otherwise,
-then install again: the new copy replaces the old one whole, so new files come in and
-removed ones go.
+There is no update command and the plugin has no version number. First [finish your open
+plans](#before-you-update). Then update the clone, with the one-line command when the
+scripts installed from it and with `git pull` otherwise, then install again: the new
+copy replaces the old one whole, so new files come in and removed ones go.
 
 ```bash
 git -C ~/.belay pull
