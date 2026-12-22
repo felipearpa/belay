@@ -13,7 +13,9 @@ Before an update, finish every plan started with the version you have, including
 written and not yet built, whichever way you installed Belay. An older plan has two
 files in `.fap/<slug>/`, `proposal.md` and `plan.md`, or `plan.md` alone when it was
 written from a goal. The new skills and agents read `plan.md` alone and look in it for
-numbered specs, which an older plan doesn't have.
+numbered specs, which an older plan doesn't have. An idea explored but not yet planned
+has only `proposal.md`: after the update, plan it as a goal, pointing `fap-slice` at
+that file to read.
 
 ## The plugin
 

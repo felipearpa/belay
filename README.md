@@ -83,7 +83,9 @@ removing it, and what works differently or hasn't been tried there.
 **Before you update Belay**, however you installed it, finish every plan started with
 the version you have, including one written and not yet built. An older plan has two
 files, `proposal.md` and `plan.md`, or `plan.md` alone when it was written from a goal,
-and the new skills look for numbered specs that it doesn't have.
+and the new skills look for numbered specs that it doesn't have. An idea explored but
+not yet planned has only `proposal.md`: after the update, plan it as a goal, pointing
+`fap-slice` at that file to read.
 
 ## Your first idea
 
