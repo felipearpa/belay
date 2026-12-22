@@ -189,6 +189,6 @@ rerun and each earlier defect as resolved or not. The orchestrator appends
 `Accepted without <check> by the user.` when the user accepts a check that wasn't run.
 
 After the last slice, the plan review's verifier appends a final section headed
-`Done when (<date>)`: one line per Done when item, checked live against the product,
-with `proven` and the evidence, or `not proven` with what it observed instead. An item
-that is not proven is a gap in the plan, reported to the user, not a pass.
+`Specs (<date>)`: one line per spec, checked live against the product, with `proven` and
+the evidence, or `not proven` with what it observed instead. A spec that is not proven
+is a gap in the plan, reported to the user, not a pass.
